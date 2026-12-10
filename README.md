@@ -16,3 +16,15 @@ python -m http.server 8080
 Required `production` environment secrets:
 - `CLOUDFLARE_ACCOUNT_ID`
 - `CLOUDFLARE_API_TOKEN` — Cloudflare Account API Token scoped strictly to `Account -> Cloudflare Pages -> Edit` on your account.
+
+## Brand Assets
+
+| Asset | Path | Notes |
+| --- | --- | --- |
+| Mark (hex bolt "T") | `assets/img/mark.svg` | Also used as `favicon.svg` and in the GitHub org profile |
+| Apple touch icon | `assets/img/apple-touch-icon.png` | 180×180, mark on `#0b1018` |
+| Social card | `assets/img/og-card.png` | 1200×630 Open Graph / Twitter image |
+| Display font | `assets/fonts/space-grotesk-latin-wght.woff2` | Space Grotesk variable, self-hosted (SIL OFL 1.1, see `OFL-SpaceGrotesk.txt`) |
+
+Palette: background `#0a0e15`, titanium `#e3e9f2` → `#9aa8bc`, accent `#6cb6ff` / `#3d8bfd`.
+Tagline: **Security tooling you can read, run offline, and verify.**
