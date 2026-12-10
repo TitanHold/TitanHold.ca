@@ -11,6 +11,12 @@ REQUIRED_FILES = [
     "index.html",
     "404.html",
     "assets/css/style.css",
+    "assets/img/mark.svg",
+    "assets/img/favicon.svg",
+    "assets/img/apple-touch-icon.png",
+    "assets/img/og-card.png",
+    "assets/fonts/space-grotesk-latin-wght.woff2",
+    "assets/fonts/OFL-SpaceGrotesk.txt",
     "_headers",
     "robots.txt",
     "sitemap.xml",
@@ -67,6 +73,18 @@ def main() -> int:
             errors.append(f"{html_file.name}: inline style= attribute violates style-src 'self'")
         if re.search(r"https?://fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net|unpkg\.com", txt, re.IGNORECASE):
             errors.append(f"{html_file.name}: external CDN/font reference forbidden")
+        for ref in re.findall(r'(?:src|href)="(/assets/[^"#?]+)"', txt):
+            if not (ROOT / ref.lstrip("/")).is_file():
+                errors.append(f"{html_file.name}: referenced asset missing: {ref}")
+
+    css_path = ROOT / "assets/css/style.css"
+    if css_path.is_file():
+        css_txt = css_path.read_text(encoding="utf-8")
+        if re.search(r"url\(\s*['\"]?(https?:)?//", css_txt, re.IGNORECASE):
+            errors.append("style.css: external url() reference violates self-only CSP")
+        for ref in re.findall(r"url\(\s*['\"]?(/assets/[^'\")]+)", css_txt):
+            if not (ROOT / ref.lstrip("/")).is_file():
+                errors.append(f"style.css: referenced asset missing: {ref}")
 
     if errors:
         for err in errors:

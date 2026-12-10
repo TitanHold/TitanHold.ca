@@ -60,13 +60,15 @@ jobs:
             sitemap.xml \
             "${STAGE_DIR}/"
           cp -a .well-known/security.txt "${STAGE_DIR}/.well-known/security.txt"
-          cp -a assets/css "${STAGE_DIR}/assets/"
+          cp -a assets/css assets/img assets/fonts "${STAGE_DIR}/assets/"
           test ! -e "${STAGE_DIR}/README.md"
           test ! -e "${STAGE_DIR}/scripts"
           test ! -e "${STAGE_DIR}/.github"
           test -f "${STAGE_DIR}/_headers"
           test -f "${STAGE_DIR}/404.html"
           test -f "${STAGE_DIR}/.well-known/security.txt"
+          test -f "${STAGE_DIR}/assets/img/og-card.png"
+          test -f "${STAGE_DIR}/assets/fonts/space-grotesk-latin-wght.woff2"
 
       - name: Deploy to Cloudflare Pages
         if: steps.cf-secrets.outputs.ready == 'true'
