@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TitanHold — Open-Source Systems Security &amp; Pure-Rust Tooling</title>
+  <meta name="description" content="TitanHold maintains open-source systems security, pure-Rust administration and digital forensics suites (GUAP), hardened OS infrastructure (TitaniumOS), and edge security tooling.">
+  <link rel="canonical" href="https://titanhold.ca/">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">TitanHold</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#security">Security</a>
+        <a href="https://github.com/TitanHold">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">titanhold.ca &middot; Canada</p>
+      <h1>Open-Source Systems Security &amp; Pure-Rust Infrastructure</h1>
+      <p class="lead">
+        TitanHold is the organization home for pure-Rust systems administration and digital forensics tooling,
+        hardened operating system builds, zero-telemetry update infrastructure, and Cloudflare edge hardening.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/TitanHold">Browse GitHub Org</a>
+        <a class="btn btn-secondary" href="https://github.com/TitanHold/.github/blob/main/SECURITY.md">Security Policy</a>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Project Pillars</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>GUAP</h3>
+            <span class="badge badge-warn">Active Development</span>
+          </div>
+          <p>
+            Generalized Utility &amp; Administration Platform — pure-Rust single-machine offline IT administration
+            and digital forensics suites with deterministic runbooks, policy-gated MCP routing, and dual Win32/Iced consoles.
+            Not yet ready for public production use.
+          </p>
+          <p class="links">
+            <a href="https://guap.ca">guap.ca</a> &middot;
+            <a href="https://github.com/TitanHold/guap">guap</a> &middot;
+            <a href="https://github.com/TitanHold/guap-kit">guap-kit</a> &middot;
+            <a href="https://github.com/TitanHold/mail2mail">mail2mail</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>TitaniumOS</h3>
+            <span class="badge">Hardened OS</span>
+          </div>
+          <p>
+            Security-hardened, de-Googled ChromiumOS fork targeting <code>amd64-generic</code> with strict memory
+            hardening, verified boot, and reproducible build tooling.
+          </p>
+          <p class="links">
+            <a href="https://titaniumos.org">titaniumos.org</a> &middot;
+            <a href="https://github.com/TitanHold/TitaniumOS">GitHub</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Offutt</h3>
+            <span class="badge">Release Infra</span>
+          </div>
+          <p>
+            Zero-telemetry, pure-Rust Omaha v3 update server and air-gapped cryptographic release signing CLI
+            using Ed25519, ML-DSA-87, and RSA-4096 v2 bound signatures.
+          </p>
+          <p class="links">
+            <a href="https://offutt.ca">offutt.ca</a> &middot;
+            <a href="https://github.com/TitanHold/Offutt">GitHub</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Edge Security &amp; Corpus</h3>
+            <span class="badge">MIT</span>
+          </div>
+          <p>
+            Cloudflare Free-plan 5-rule WAF hardening and ASN-deduplicated threat list generator, alongside a
+            diverse format corpus for parser testing and validation.
+          </p>
+          <p class="links">
+            <a href="https://github.com/TitanHold/cloudflare-edge-hardening">cloudflare-edge-hardening</a> &middot;
+            <a href="https://github.com/TitanHold/file-corpus">file-corpus</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <h2>Repository Standards</h2>
+      <div class="card">
+        <ul class="plain-list">
+          <li><strong>Git SHA-256 Object Format:</strong> All TitanHold repositories use 64-character SHA-256 object IDs (requires Git 2.41+).</li>
+          <li><strong>Zero-Tracker Static Sites:</strong> Public portals run on pure-static Cloudflare Pages with strict <code>default-src 'none'</code> CSP headers and zero third-party scripts.</li>
+          <li><strong>Vulnerability Disclosure:</strong> Report security issues via GitHub Private Vulnerability Reporting on the target repository or email <a href="mailto:security@titanhold.ca">security@titanhold.ca</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>TitanHold &middot; titanhold.ca</span>
+      <a href="/.well-known/security.txt">security.txt</a>
+    </div>
+  </footer>
+</body>
+</html>
