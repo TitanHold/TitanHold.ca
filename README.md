@@ -1,5 +1,8 @@
 # TitanHold.ca
 
+> [!WARNING]
+> **Status: Alpha — Active Development, Not Ready for Public Use.** `TitanHold.ca` is in an early Alpha stage and under active development; APIs, interfaces, and formats may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
+
 Pure-static, strict-CSP organization site for **[titanhold.ca](https://titanhold.ca)** hosted on Cloudflare Pages (zero Workers, zero third-party scripts or trackers).
 
 ## Local Preview & Verification
