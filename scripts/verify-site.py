@@ -25,6 +25,7 @@ REQUIRED_FILES = [
     "sitemap.xml",
     "llms.txt",
     "llms-full.txt",
+    "eb9c141c4fb08f0866d8de3e89cede52.txt",
     "LICENSE",
     ".well-known/security.txt",
 ]

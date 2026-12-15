@@ -60,6 +60,7 @@ jobs:
             sitemap.xml \
             llms.txt \
             llms-full.txt \
+            eb9c141c4fb08f0866d8de3e89cede52.txt \
             "${STAGE_DIR}/"
           cp -a .well-known/security.txt "${STAGE_DIR}/.well-known/security.txt"
           cp -a assets/css assets/img assets/fonts "${STAGE_DIR}/assets/"
@@ -70,6 +71,7 @@ jobs:
           test -f "${STAGE_DIR}/404.html"
           test -f "${STAGE_DIR}/llms.txt"
           test -f "${STAGE_DIR}/llms-full.txt"
+          test -f "${STAGE_DIR}/eb9c141c4fb08f0866d8de3e89cede52.txt"
           test -f "${STAGE_DIR}/.well-known/security.txt"
           test -f "${STAGE_DIR}/assets/img/og-card.png"
           test -f "${STAGE_DIR}/assets/fonts/space-grotesk-latin-wght.woff2"
@@ -81,3 +83,13 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy ${{ runner.temp }}/titanhold-pages-dist --project-name=titanhold
+
+      - name: Notify IndexNow
+        if: steps.cf-secrets.outputs.ready == 'true'
+        continue-on-error: true
+        run: >-
+          python3 scripts/submit_indexnow.py
+          --host titanhold.ca
+          --key-file eb9c141c4fb08f0866d8de3e89cede52.txt
+          --sitemap sitemap.xml
+          --wait 5
