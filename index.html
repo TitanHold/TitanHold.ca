@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TitanHold — Security tooling you can read, run offline, and verify</title>
-  <meta name="description" content="TitanHold builds open-source systems software for people who have to trust their tools: pure-Rust administration and forensics suites, a hardened ChromiumOS, and signed, zero-telemetry release infrastructure.">
+  <title>TitanHold — Open-Source Systems Security &amp; Rust Tooling</title>
+  <meta name="description" content="TitanHold builds open-source systems security software: pure-Rust administration and forensics suites, hardened ChromiumOS, and signed OTA tooling.">
   <link rel="canonical" href="https://titanhold.ca/">
   <meta name="theme-color" content="#0a0e15">
   <meta name="color-scheme" content="dark">
@@ -12,18 +12,127 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TitanHold">
   <meta property="og:url" content="https://titanhold.ca/">
-  <meta property="og:title" content="TitanHold — Security tooling you can read, run offline, and verify">
-  <meta property="og:description" content="Open-source, pure-Rust systems security: offline admin and forensics suites, a hardened OS, and signed, zero-telemetry releases.">
+  <meta property="og:title" content="TitanHold — Open-Source Systems Security &amp; Rust Tooling">
+  <meta property="og:description" content="Open-source, pure-Rust systems security: offline admin and forensics suites, hardened ChromiumOS, and signed zero-telemetry updates.">
   <meta property="og:image" content="https://titanhold.ca/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TitanHold — Security tooling you can read, run offline, and verify.">
+  <meta property="og:image:alt" content="TitanHold — Open-Source Systems Security and Rust Tooling.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TitanHold — Open-Source Systems Security &amp; Rust Tooling">
+  <meta name="twitter:description" content="Open-source, pure-Rust systems security: offline admin and forensics suites, hardened ChromiumOS, and signed zero-telemetry updates.">
+  <meta name="twitter:image" content="https://titanhold.ca/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="TitanHold — Open-Source Systems Security and Rust Tooling.">
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://titanhold.ca/#org",
+        "name": "TitanHold",
+        "url": "https://titanhold.ca/",
+        "logo": "https://titanhold.ca/assets/img/apple-touch-icon.png",
+        "description": "Canadian open-source systems security organization building pure-Rust administration and forensics suites, hardened ChromiumOS, and post-quantum signed OTA infrastructure.",
+        "email": "security@titanhold.ca",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://andrew.paolucci.ca/#person",
+          "name": "Andrew D. Paolucci",
+          "url": "https://andrew.paolucci.ca/"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "security",
+          "email": "security@titanhold.ca",
+          "telephone": "+1-437-332-1211",
+          "url": "https://titanhold.ca/.well-known/security.txt"
+        },
+        "sameAs": [
+          "https://github.com/TitanHold",
+          "https://guap.ca/",
+          "https://titaniumos.org/",
+          "https://offutt.ca/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://titanhold.ca/#website",
+        "url": "https://titanhold.ca/",
+        "name": "TitanHold",
+        "publisher": { "@id": "https://titanhold.ca/#org" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://titanhold.ca/#projects",
+        "name": "TitanHold Open-Source Projects",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "GUAP — Generalized Utility & Administration Platform",
+              "url": "https://guap.ca/",
+              "codeRepository": "https://github.com/TitanHold/guap",
+              "programmingLanguage": ["Rust", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "TitaniumOS",
+              "url": "https://titaniumos.org/",
+              "codeRepository": "https://github.com/TitanHold/TitaniumOS",
+              "programmingLanguage": ["C++", "Shell", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Offutt",
+              "url": "https://offutt.ca/",
+              "codeRepository": "https://github.com/TitanHold/Offutt",
+              "programmingLanguage": "Rust"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "cloudflare-edge-hardening",
+              "url": "https://github.com/TitanHold/cloudflare-edge-hardening",
+              "codeRepository": "https://github.com/TitanHold/cloudflare-edge-hardening",
+              "programmingLanguage": "Python"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "file-corpus",
+              "url": "https://github.com/TitanHold/file-corpus",
+              "codeRepository": "https://github.com/TitanHold/file-corpus",
+              "programmingLanguage": "Python"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,12 +155,13 @@
   <main id="main" class="container">
     <section class="hero">
       <div>
-        <p class="eyebrow">Open source &middot; Built in Canada</p>
+        <p class="eyebrow">Open source &middot; Built in Canada &middot; All projects in Alpha</p>
         <h1>Security tooling you can <span class="ti">read, run offline, and&nbsp;verify.</span></h1>
         <p class="lead">
           TitanHold builds open-source systems software for people who have to trust their tools:
           pure-Rust administration and forensics suites, a hardened operating system, and signed,
-          zero-telemetry release infrastructure.
+          zero-telemetry release infrastructure. Every repository is currently in active Alpha development
+          ahead of planned Q1 2027 public Beta builds.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">Explore the projects</a>
@@ -73,7 +183,7 @@
     <section id="principles" class="section">
       <div class="section-head">
         <p class="eyebrow">How we build</p>
-        <h2>Engineered to hold under scrutiny.</h2>
+        <h2>Built to hold under scrutiny.</h2>
         <p>Every TitanHold project follows the same four rules, so you can audit one and know what to expect from the rest.</p>
       </div>
       <div class="principles">
@@ -102,21 +212,21 @@
 
     <section id="projects" class="section">
       <div class="section-head">
-        <p class="eyebrow">Projects</p>
+        <p class="eyebrow">Projects &middot; Alpha Pre-Release</p>
         <h2>From the endpoint to the update server.</h2>
-        <p>Tools for every stage of a trusted system: administer and investigate it, run it, update it, defend it, and test what it parses.</p>
+        <p>Tools for every stage of a trusted system: administer and investigate it, run it, update it, defend it, and test what it parses. All five initiatives are in Alpha and not yet ready for production use.</p>
       </div>
 
       <div class="grid">
         <article class="card card-feature">
           <div class="card-top">
             <h3>GUAP</h3>
-            <span class="badge badge-warn">In development</span>
+            <span class="badge badge-warn">Alpha &middot; In development</span>
           </div>
           <p class="tagline">Offline IT administration and digital forensics, in pure Rust.</p>
           <p>
-            A family of domain suites (mail, browsers, Android, Windows DFIR, networking and file systems) under one console,
-            with deterministic runbooks and AI tooling that routes through policy gates and human approval.
+            A family of 10 domain suites (mail, browsers, Android, Windows DFIR, networking and file systems; 329 MCP tools) under one console,
+            with 7 deterministic runbooks and AI tooling that routes through policy gates and human approval.
             Not yet ready for production use.
           </p>
           <ul class="chips" aria-label="GUAP domain suites">
@@ -132,71 +242,77 @@
             <li><a href="https://github.com/TitanHold/mail2mail">mail2mail</a></li>
           </ul>
           <p class="links">
-            <a href="https://guap.ca">guap.ca</a>
+            <a href="https://guap.ca/">guap.ca</a>
             <a href="https://github.com/TitanHold/guap">guap</a>
             <a href="https://github.com/TitanHold/guap-kit">guap-kit</a>
+            <a href="https://github.com/TitanHold/guap-e2e">guap-e2e</a>
           </p>
         </article>
 
         <article class="card">
           <div class="card-top">
             <h3>TitaniumOS</h3>
-            <span class="badge">Hardened OS</span>
+            <span class="badge badge-warn">Alpha &middot; Hardened OS</span>
           </div>
           <p class="tagline">ChromiumOS, hardened and de-Googled.</p>
           <p>
             A security-focused fork for <code>amd64-generic</code> with strict memory hardening, verified boot,
-            and pinned-manifest build tooling.
+            pinned-manifest build tooling, and the planned Titanium RoT hardware companion. Source-only Alpha; no public images yet.
           </p>
           <p class="links">
-            <a href="https://titaniumos.org">titaniumos.org</a>
+            <a href="https://titaniumos.org/">titaniumos.org</a>
+            <a href="https://titaniumos.org/rot">Titanium RoT</a>
             <a href="https://github.com/TitanHold/TitaniumOS">Source</a>
+            <a href="https://github.com/TitanHold/TitaniumOS/wiki">Wiki</a>
           </p>
         </article>
 
         <article class="card">
           <div class="card-top">
             <h3>Offutt</h3>
-            <span class="badge">Release infra</span>
+            <span class="badge badge-warn">Alpha &middot; Release infra</span>
           </div>
           <p class="tagline">Updates without telemetry. Releases you can verify.</p>
           <p>
-            A pure-Rust Omaha v3 update server and an air-gapped signing CLI that binds Ed25519, ML-DSA-87
-            and RSA-4096 signatures to every release.
+            A pure-Rust Omaha v3 update server and an air-gapped signing CLI that binds Ed25519, ML-DSA-87,
+            and RSA-4096 signatures with SHA-512 verification. Source-only Alpha; live public update service opens at release.
           </p>
           <p class="links">
-            <a href="https://offutt.ca">offutt.ca</a>
+            <a href="https://offutt.ca/">offutt.ca</a>
             <a href="https://github.com/TitanHold/Offutt">Source</a>
+            <a href="https://github.com/TitanHold/Offutt/wiki">Wiki</a>
           </p>
         </article>
 
         <article class="card">
           <div class="card-top">
             <h3>Edge Hardening</h3>
-            <span class="badge">MIT</span>
+            <span class="badge badge-warn">Alpha &middot; MIT</span>
           </div>
           <p class="tagline">Serious edge protection on Cloudflare&rsquo;s free plan.</p>
           <p>
-            A five-rule WAF stack, performance hardening, and an ASN-deduplicated threat-list generator that fits
-            free-tier limits.
+            A five-rule WAF stack, split strict/open-source zone profiles, performance hardening, and an ASN-deduplicated threat-list generator that fits
+            free-tier limits. Active Alpha development.
           </p>
           <p class="links">
             <a href="https://github.com/TitanHold/cloudflare-edge-hardening">cloudflare-edge-hardening</a>
+            <a href="https://github.com/TitanHold/cloudflare-edge-hardening/wiki">Wiki</a>
           </p>
         </article>
 
         <article class="card">
           <div class="card-top">
             <h3>File Corpus</h3>
-            <span class="badge">MIT</span>
+            <span class="badge badge-warn">Alpha &middot; MIT</span>
           </div>
           <p class="tagline">Real-world formats for testing parsers.</p>
           <p>
-            Sample files across many types for fuzzing, regression tests, and validating the parsers that
-            forensic tools depend on.
+            Spec-built sample files across many types for fuzzing, regression tests, and validating the parsers that
+            forensic tools depend on. Active Alpha development.
           </p>
           <p class="links">
             <a href="https://github.com/TitanHold/file-corpus">file-corpus</a>
+            <a href="https://github.com/TitanHold/file-corpus/wiki">Wiki</a>
           </p>
         </article>
       </div>
@@ -235,9 +351,10 @@
       </span>
       <nav class="footer-links" aria-label="Footer">
         <a href="https://github.com/TitanHold">GitHub</a>
-        <a href="https://guap.ca">GUAP</a>
-        <a href="https://titaniumos.org">TitaniumOS</a>
-        <a href="https://offutt.ca">Offutt</a>
+        <a href="https://guap.ca/">GUAP</a>
+        <a href="https://titaniumos.org/">TitaniumOS</a>
+        <a href="https://offutt.ca/">Offutt</a>
+        <a href="/llms.txt">llms.txt</a>
         <a href="/.well-known/security.txt">security.txt</a>
       </nav>
     </div>

@@ -1,0 +1,60 @@
+# TitanHold — Full Ecosystem Reference
+
+> **Status: Alpha — Active Development, Not Ready for Public Use.** Every repository in the `TitanHold` organization is in Alpha and under active development. No production binary builds or live public `offutt.ca` update catalogs are published yet; Beta builds are planned for **Q1 2027**.
+
+## Organization Overview
+
+- **Name:** TitanHold
+- **Location:** Canada
+- **Founder / Maintainer:** Andrew D. Paolucci ([andrew.paolucci.ca](https://andrew.paolucci.ca/))
+- **Canonical Website:** https://titanhold.ca/
+- **GitHub Organization:** https://github.com/TitanHold (18 public repositories, all using Git SHA-256 object format requiring Git 2.41+)
+- **Core Principles:**
+  1. **Memory-safe by default:** Core systems and forensic parsers are implemented in pure Rust; untrusted-input parsers forbid `unsafe`.
+  2. **Offline and private:** Single-machine execution with zero mandatory cloud accounts, zero telemetry, and zero third-party web trackers (`default-src 'none'` strict CSP on `titanhold.ca`, `offutt.ca`, and `titaniumos.org`).
+  3. **Verifiable end to end:** Verified boot (`dm-verity` + custom UEFI Secure Boot keys), pinned-manifest builds, hybrid Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096 signed releases, Merkle custody manifests, and SHA-256 Git repositories.
+  4. **Honest about status:** Every public property states its exact lifecycle stage (`Planned`, `Alpha`, `Beta`, or `Stable`).
+
+## Active Public Projects (All Alpha)
+
+### 1. GUAP — Generalized Utility & Administration Platform (`https://guap.ca/`)
+- **Flagship Appliance:** `TitanHold/guap` (7 pure-Rust crates, 7 deterministic runbooks including offline USB forensics Runbook #7, 6 meta-tools, loopback-only local GGUF LLM routing, Approval Cards, dual Win32/Iced consoles).
+- **Shared Foundation:** `TitanHold/guap-kit` (6 pure-Rust crates: `guap-table`, `guap-export`, `guap-mcp`, `guap-gui-win32`, `guap-gui-iced`, `guap-volume`).
+- **E2E Harness & R4 Scanner:** `TitanHold/guap-e2e` (4 crates, 79 deterministic synthetic fixtures, 396 opaque-box checks, 56 automated R4 clean-room compliance rules).
+- **10 Domain Suites (329 MCP tools total: 250 Read-Only + 79 Mutating):**
+  - `mail2rust` (15 MCP tools, Rust `[MS-PST]` & mailbox migration)
+  - `mail2mail` (8 MCP tools: 4 RO + 4 Mut, Python 3.10+ MIT email/JMAP converter)
+  - `chrome2rust` (29 MCP tools: 27 RO + 2 opt-in Mut, multi-browser cache/profile forensics & media carver)
+  - `robocopy2rust` (9 MCP tools, native Win32/Iced Robocopy orchestrator & offline log auditor)
+  - `android2rust` (13 MCP tools, ADB/Fastboot orchestrator & offline `.apk`/`.ab`/ABX/SQLite forensics)
+  - `forensics2rust` (45 RO MCP tools, strictly read-only Windows DFIR for EVTX/Registry/SRUM/Prefetch/MDMP)
+  - `winctl2rust` (40 MCP tools, non-hooking Windows command, CoreAudio, and DDC/CI display suite)
+  - `net2rust` (68 MCP tools, sockets/routes, zero-driver NDIS ETW/PCAP capture, LAN/OSINT/Wi-Fi/BLE diagnostics)
+  - `sys2rust` (70 MCP tools, processes/handles/SCM/SMBIOS/ACPI and `#![forbid(unsafe_code)]` PE32/PE32+/.NET analyzer)
+  - `fs2rust` (32 MCP tools, file search, multi-algorithm hashing, NTFS `$UsnJrnl`/ADS/SMART, structured data)
+- **Full GUAP AEO Catalog:** https://guap.ca/llms-full.txt
+
+### 2. TitaniumOS (`https://titaniumos.org/`) & Titanium RoT (`https://titaniumos.org/rot`)
+- **Repository:** https://github.com/TitanHold/TitaniumOS (`MIT`) · **Wiki:** https://github.com/TitanHold/TitaniumOS/wiki
+- Security-hardened, de-Googled ChromiumOS fork (`amd64-generic` -> `amd64-titanium`) using an ordered 12-patch upstream series (`0001`–`0012`), offline pure-TPM 2.0 `cryptohome` accounts, Linux 6.6 LTS KSPP kernel hardening (`CONFIG_CFI_CLANG=y`, `CONFIG_MODULE_SIG_FORCE=y`, `lockdown=confidentiality`), selective `hardened_malloc` preloading on 10 core system daemons, Vanadium-aligned Chromium policies, `crosvm` VM network isolation, and Hyper-V Gen 2 / bare-metal workflows.
+- **Titanium RoT (Planned / Architectural Spec):** Open-source hardware Platform Root of Trust (`STM32H723` + SPI TPM 2.0 + USB HSM) for pre-boot SPI BIOS flash verification and out-of-band attestation on commodity x86_64 PCs.
+- **Full TitaniumOS AEO Spec:** https://titaniumos.org/llms-full.txt
+
+### 3. Offutt (`https://offutt.ca/`)
+- **Repository:** https://github.com/TitanHold/Offutt (`MIT`) · **Wiki:** https://github.com/TitanHold/Offutt/wiki
+- Pure-Rust Omaha v3 update server (`offutt-server`, Axum/Tokio) and air-gapped cryptographic release signing CLI (`offutt-ctl`). Uses schema v3 `SignedCatalogEnvelope`, v2 bound payload signatures (Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096), TUF-inspired anti-freeze freshness (`OffuttEpoch`, `OffuttExpires`, `OffuttFreshnessEd25519`, `OffuttFreshnessMlDsa87`), and device-side `SHA-256` + `SHA-512` (`OffuttSha512`) verification.
+- **Note:** `offutt.ca` currently serves static documentation only; live public Omaha v3 endpoints open at public release.
+- **Full Offutt AEO Spec:** https://offutt.ca/llms-full.txt
+
+### 4. Cloudflare Edge Hardening (`https://github.com/TitanHold/cloudflare-edge-hardening`)
+- Zero-dependency Python toolkit (`MIT`) configuring Cloudflare Free-plan TLS, strict headers, Bot Management, rate limits, split `strict` / `open_source` WAF rule stacks, and an ASN-deduplicated `<10,000`-entry IP threat list.
+
+### 5. File Corpus (`https://github.com/TitanHold/file-corpus`)
+- Spec-built synthetic and reference test files (`MIT`) with cryptographic manifests for parser fuzzing and DFIR validation across email, Office/PDF, archives, disk images, executables, DICOM imaging, and ML formats (`GGUF`, `safetensors`, `SQLite`, `Parquet`, `JSONL`).
+
+## Vulnerability Disclosure & Security Contact
+
+1. **Primary:** GitHub Private Vulnerability Reporting on the affected `TitanHold/*` repository.
+2. **Email:** `security@titanhold.ca` (72-hour acknowledgement target).
+3. **Direct Messaging:** `+1 (437) 332-1211` via Telegram (`https://t.me/TitanHoldCA`) or Signal.
+4. **Machine-Readable Policy:** https://titanhold.ca/.well-known/security.txt & https://github.com/TitanHold/.github/blob/main/SECURITY.md

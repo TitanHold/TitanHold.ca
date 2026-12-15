@@ -58,6 +58,8 @@ jobs:
             _headers \
             robots.txt \
             sitemap.xml \
+            llms.txt \
+            llms-full.txt \
             "${STAGE_DIR}/"
           cp -a .well-known/security.txt "${STAGE_DIR}/.well-known/security.txt"
           cp -a assets/css assets/img assets/fonts "${STAGE_DIR}/assets/"
@@ -66,6 +68,8 @@ jobs:
           test ! -e "${STAGE_DIR}/.github"
           test -f "${STAGE_DIR}/_headers"
           test -f "${STAGE_DIR}/404.html"
+          test -f "${STAGE_DIR}/llms.txt"
+          test -f "${STAGE_DIR}/llms-full.txt"
           test -f "${STAGE_DIR}/.well-known/security.txt"
           test -f "${STAGE_DIR}/assets/img/og-card.png"
           test -f "${STAGE_DIR}/assets/fonts/space-grotesk-latin-wght.woff2"
