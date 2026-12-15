@@ -1,0 +1,23 @@
+# TitanHold
+
+> **Status: Alpha — Active Development, Not Ready for Public Use.** All TitanHold projects are under active development and verification; interfaces, CLI flags, and formats may change without notice. Public Beta builds are planned for **Q1 2027**.
+
+Open-source systems security organization based in Canada: pure-Rust offline administration and digital forensics suites, a hardened de-Googled ChromiumOS fork, post-quantum OTA release infrastructure, Cloudflare Free-plan edge hardening, and parser-testing corpora. All Git repositories use SHA-256 object IDs (Git 2.41+).
+
+## Projects & Web Properties
+
+- [TitanHold Organization](https://titanhold.ca/) ([GitHub](https://github.com/TitanHold)): Organization overview, principles, and security disclosure channels.
+- [GUAP — Generalized Utility & Administration Platform](https://guap.ca/) ([GitHub](https://github.com/TitanHold/guap), [llms.txt](https://guap.ca/llms.txt)): Offline pure-Rust AI & IT administration appliance (`guap`), shared 6-crate foundation (`guap-kit`), 4-tier E2E harness (`guap-e2e`), and 10 domain suites totaling 329 MCP tools (250 read-only, 79 mutating). License: Apache-2.0 (`mail2mail`: MIT).
+- [TitaniumOS](https://titaniumos.org/) ([GitHub](https://github.com/TitanHold/TitaniumOS), [Wiki](https://github.com/TitanHold/TitaniumOS/wiki), [llms.txt](https://titaniumos.org/llms.txt)): Security-hardened, de-Googled ChromiumOS fork (`amd64-titanium`) with offline TPM 2.0 accounts, KSPP Linux 6.6 kernel hardening, `hardened_malloc`, Vanadium-aligned browser policies, and the planned [Titanium RoT](https://titaniumos.org/rot) hardware companion. License: MIT.
+- [Offutt](https://offutt.ca/) ([GitHub](https://github.com/TitanHold/Offutt), [Wiki](https://github.com/TitanHold/Offutt/wiki), [llms.txt](https://offutt.ca/llms.txt)): Zero-telemetry pure-Rust Omaha v3 update server (`offutt-server`) and air-gapped signing CLI (`offutt-ctl`) with hybrid Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096 signatures and SHA-512 verification. License: MIT.
+- [cloudflare-edge-hardening](https://github.com/TitanHold/cloudflare-edge-hardening) ([Wiki](https://github.com/TitanHold/cloudflare-edge-hardening/wiki)): Zero-dependency Python toolkit hardening Cloudflare Free-plan zones and static Pages sites with a 5-rule WAF stack and `<10,000`-entry ASN-deduplicated threat list. License: MIT.
+- [file-corpus](https://github.com/TitanHold/file-corpus) ([Wiki](https://github.com/TitanHold/file-corpus/wiki)): Spec-built reference files and manifests for parser fuzzing and digital forensics regression testing. License: MIT.
+
+## Discovery & Security Contact
+
+- Full Technical Reference: https://titanhold.ca/llms-full.txt
+- Security Policy: https://github.com/TitanHold/.github/blob/main/SECURITY.md
+- Security Contact (RFC 9116): https://titanhold.ca/.well-known/security.txt
+- Email: mailto:security@titanhold.ca
+- Direct Messaging: +1 (437) 332-1211 via Telegram (https://t.me/TitanHoldCA) or Signal
+- Sitemap: https://titanhold.ca/sitemap.xml
