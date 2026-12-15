@@ -11,7 +11,7 @@
 - **GitHub Organization:** https://github.com/TitanHold (18 public repositories, all using Git SHA-256 object format requiring Git 2.41+)
 - **Core Principles:**
   1. **Memory-safe by default:** Core systems and forensic parsers are implemented in pure Rust; untrusted-input parsers forbid `unsafe`.
-  2. **Offline and private:** Single-machine execution with zero mandatory cloud accounts, zero telemetry, and zero third-party web trackers (`default-src 'none'` strict CSP on `titanhold.ca`, `offutt.ca`, and `titaniumos.org`).
+  2. **Offline and private:** Software runs locally with zero mandatory cloud accounts and zero software telemetry; the documentation websites (`titanhold.ca`, `offutt.ca`, `titaniumos.org`) use a strict `default-src 'none'` CSP with self-hosted fonts, zero cookies/ad trackers, and cookieless Cloudflare Web Analytics for aggregate traffic metrics.
   3. **Verifiable end to end:** Verified boot (`dm-verity` + custom UEFI Secure Boot keys), pinned-manifest builds, hybrid Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096 signed releases, Merkle custody manifests, and SHA-256 Git repositories.
   4. **Honest about status:** Every public property states its exact lifecycle stage (`Planned`, `Alpha`, `Beta`, or `Stable`).
 
