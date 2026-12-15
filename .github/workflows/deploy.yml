@@ -62,7 +62,7 @@ jobs:
             llms-full.txt \
             eb9c141c4fb08f0866d8de3e89cede52.txt \
             "${STAGE_DIR}/"
-          cp -a .well-known/security.txt "${STAGE_DIR}/.well-known/security.txt"
+          cp -a .well-known/security.txt .well-known/mta-sts.txt "${STAGE_DIR}/.well-known/"
           cp -a assets/css assets/img assets/fonts "${STAGE_DIR}/assets/"
           test ! -e "${STAGE_DIR}/README.md"
           test ! -e "${STAGE_DIR}/scripts"
@@ -73,6 +73,7 @@ jobs:
           test -f "${STAGE_DIR}/llms-full.txt"
           test -f "${STAGE_DIR}/eb9c141c4fb08f0866d8de3e89cede52.txt"
           test -f "${STAGE_DIR}/.well-known/security.txt"
+          test -f "${STAGE_DIR}/.well-known/mta-sts.txt"
           test -f "${STAGE_DIR}/assets/img/og-card.png"
           test -f "${STAGE_DIR}/assets/fonts/space-grotesk-latin-wght.woff2"
 
