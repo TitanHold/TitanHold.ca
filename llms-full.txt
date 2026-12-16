@@ -8,7 +8,7 @@
 - **Location:** Canada
 - **Founder / Maintainer:** Andrew D. Paolucci ([andrew.paolucci.ca](https://andrew.paolucci.ca/))
 - **Canonical Website:** https://titanhold.ca/
-- **GitHub Organization:** https://github.com/TitanHold (18 public repositories, all using Git SHA-256 object format requiring Git 2.41+)
+- **GitHub Organization:** https://github.com/TitanHold (19 public repositories, all using Git SHA-256 object format requiring Git 2.41+)
 - **Core Principles:**
   1. **Memory-safe by default:** Core systems and forensic parsers are implemented in pure Rust; untrusted-input parsers forbid `unsafe`.
   2. **Offline and private:** Software runs locally with zero mandatory cloud accounts and zero software telemetry; the documentation websites (`titanhold.ca`, `offutt.ca`, `titaniumos.org`) use a strict `default-src 'none'` CSP with self-hosted fonts, zero cookies/ad trackers, and cookieless Cloudflare Web Analytics for aggregate traffic metrics.
