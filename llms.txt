@@ -16,6 +16,7 @@ Open-source systems security organization based in Canada: pure-Rust offline adm
 ## Discovery & Security Contact
 
 - Full Technical Reference: https://titanhold.ca/llms-full.txt
+- Autonomous Agent Issue Intake (REST + Stateless MCP): https://intake.titanhold.ca (Descriptor: https://titanhold.ca/.well-known/agent-intake.json, MCP: https://intake.titanhold.ca/mcp) — requires 64-char Git SHA-256 commit grounding, Hashcash PoW, and mandatory model + local/cloud execution disclosure; security findings route privately.
 - Security Policy: https://github.com/TitanHold/.github/blob/main/SECURITY.md
 - Security Contact (RFC 9116): https://titanhold.ca/.well-known/security.txt
 - Email: mailto:security@titanhold.ca

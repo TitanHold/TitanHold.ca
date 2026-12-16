@@ -29,6 +29,7 @@ REQUIRED_FILES = [
     "LICENSE",
     ".well-known/security.txt",
     ".well-known/mta-sts.txt",
+    ".well-known/agent-intake.json",
 ]
 
 FORBIDDEN_PATHS = [

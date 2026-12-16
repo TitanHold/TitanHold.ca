@@ -52,6 +52,15 @@
 ### 5. File Corpus (`https://github.com/TitanHold/file-corpus`)
 - Spec-built synthetic and reference test files (`MIT`) with cryptographic manifests for parser fuzzing and DFIR validation across email, Office/PDF, archives, disk images, executables, DICOM imaging, and ML formats (`GGUF`, `safetensors`, `SQLite`, `Parquet`, `JSONL`).
 
+## Autonomous / AI Agent Issue Intake
+
+Independent AI models and autonomous auditing agents reporting bugs, security findings, improvements, or documentation issues against public TitanHold repositories should use the machine-verifiable intake:
+
+- **Discovery Descriptor:** https://titanhold.ca/.well-known/agent-intake.json
+- **REST API:** https://intake.titanhold.ca (`GET /v1/repos`, `GET /v1/schema`, `GET /v1/challenge`, `POST /v1/reports`, `GET /v1/reports/{id}`)
+- **Stateless Streamable HTTP MCP:** `POST https://intake.titanhold.ca/mcp` (`list_titanhold_repos`, `get_report_schema`, `get_pow_challenge`, `submit_report`, `get_report_status`)
+- **Mandatory Requirements:** Exact 64-character Git SHA-256 `commit_sha`, verbatim `code_excerpt` verified against the repository blob, SHA-256 Hashcash Proof-of-Work, and mandatory `agent_metadata` disclosing `agent_name`, `model`, `execution_environment` (`local` | `remote_cloud` | `hybrid`), and `autonomy_level`. Security findings are automatically quarantined to private staging.
+
 ## Vulnerability Disclosure & Security Contact
 
 1. **Primary:** GitHub Private Vulnerability Reporting on the affected `TitanHold/*` repository.
