@@ -58,7 +58,8 @@
           "https://github.com/TitanHold",
           "https://guap.ca/",
           "https://titaniumos.org/",
-          "https://offutt.ca/"
+          "https://offutt.ca/",
+          "https://eyeeh.ca/"
         ]
       },
       {
@@ -126,6 +127,17 @@
               "url": "https://github.com/TitanHold/file-corpus",
               "codeRepository": "https://github.com/TitanHold/file-corpus",
               "programmingLanguage": "Python"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh",
+              "url": "https://eyeeh.ca/",
+              "codeRepository": "https://github.com/TitanHold/EyeEh",
+              "programmingLanguage": ["TypeScript", "JavaScript", "Python"]
             }
           }
         ]
@@ -214,7 +226,7 @@
       <div class="section-head">
         <p class="eyebrow">Projects &middot; Alpha Pre-Release</p>
         <h2>From the endpoint to the update server.</h2>
-        <p>Tools for every stage of a trusted system: administer and investigate it, run it, update it, defend it, and test what it parses. All five initiatives are in Alpha and not yet ready for production use.</p>
+        <p>Tools for every stage of a trusted system: administer and investigate it, run it, update it, defend it, test what it parses, and monitor the services it relies on. All six initiatives are in active Alpha development; EyeEh is live at <a href="https://eyeeh.ca/">eyeeh.ca</a>.</p>
       </div>
 
       <div class="grid">
@@ -315,6 +327,28 @@
             <a href="https://github.com/TitanHold/file-corpus/wiki">Wiki</a>
           </p>
         </article>
+
+        <article class="card card-feature">
+          <div class="card-top">
+            <h3>EyeEh</h3>
+            <span class="badge badge-warn">Alpha &middot; Live</span>
+          </div>
+          <p class="tagline">Canadian business service status and breach tracking, at zero cost.</p>
+          <p>
+            A public, zero-sign-in status dashboard monitoring 33 essential web services for Canadian business operations
+            (32 direct platform/API/OIDC probes plus Rogers AS812 BGP route telemetry), 23 official vendor advisory feeds,
+            and a dedicated breaches tracker aggregating 10 structured leak, ransomware, breach, and cyber advisory feeds.
+            Served from pure-static Cloudflare Pages (<code>eyeeh.ca</code>) and an R2 data plane (<code>data.eyeeh.ca</code>)
+            with zero Worker invocations on public reads. MIT license.
+          </p>
+          <p class="links">
+            <a href="https://eyeeh.ca/">eyeeh.ca</a>
+            <a href="https://eyeeh.ca/breaches/">Breaches &amp; Advisories</a>
+            <a href="https://data.eyeeh.ca/feed.xml">Atom Feed</a>
+            <a href="https://github.com/TitanHold/EyeEh">Source</a>
+            <a href="https://github.com/TitanHold/EyeEh/wiki">Wiki</a>
+          </p>
+        </article>
       </div>
     </section>
 
@@ -354,6 +388,7 @@
         <a href="https://guap.ca/">GUAP</a>
         <a href="https://titaniumos.org/">TitaniumOS</a>
         <a href="https://offutt.ca/">Offutt</a>
+        <a href="https://eyeeh.ca/">EyeEh</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/.well-known/security.txt">security.txt</a>
       </nav>
