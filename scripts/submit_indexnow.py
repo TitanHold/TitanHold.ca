@@ -72,7 +72,10 @@ def submit(endpoint: str, payload: dict[str, object], timeout: float) -> tuple[i
             text = resp.read().decode("utf-8", errors="replace").strip()
             return resp.status, text
     except urllib.error.HTTPError as exc:
-        text = exc.read().decode("utf-8", errors="replace").strip()
+        try:
+            text = exc.read().decode("utf-8", errors="replace").strip()
+        finally:
+            exc.close()
         return exc.code, text
 
 
