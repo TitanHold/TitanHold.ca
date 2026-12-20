@@ -24,3 +24,14 @@ jobs:
 
       - name: Verify Static Site
         run: python3 scripts/verify-site.py
+
+      - name: Run Script Unit Tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate IndexNow Submission Dry-Run
+        run: >-
+          python3 scripts/submit_indexnow.py
+          --host titanhold.ca
+          --key-file eb9c141c4fb08f0866d8de3e89cede52.txt
+          --sitemap sitemap.xml
+          --dry-run
