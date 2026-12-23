@@ -35,13 +35,13 @@
 - **Full GUAP AEO Catalog:** https://guap.ca/llms-full.txt
 
 ### 2. TitaniumOS (`https://titaniumos.org/`) & Titanium RoT (`https://titaniumos.org/rot`)
-- **Repository:** https://github.com/TitanHold/TitaniumOS (`MIT`) · **Wiki:** https://github.com/TitanHold/TitaniumOS/wiki
+- **Repository:** https://github.com/TitanHold/TitaniumOS (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/TitaniumOS/wiki
 - Security-hardened, de-Googled ChromiumOS fork (`amd64-generic` -> `amd64-titanium`) using an ordered 12-patch upstream series (`0001`–`0012`), offline pure-TPM 2.0 `cryptohome` accounts, Linux 6.6 LTS KSPP kernel hardening (`CONFIG_CFI_CLANG=y`, `CONFIG_MODULE_SIG_FORCE=y`, `lockdown=confidentiality`), selective `hardened_malloc` preloading on 10 core system daemons, Vanadium-aligned Chromium policies, `crosvm` VM network isolation, and Hyper-V Gen 2 / bare-metal workflows.
 - **Titanium RoT (Planned / Architectural Spec):** Open-source hardware Platform Root of Trust (`STM32H723` + SPI TPM 2.0 + USB HSM) for pre-boot SPI BIOS flash verification and out-of-band attestation on commodity x86_64 PCs.
 - **Full TitaniumOS AEO Spec:** https://titaniumos.org/llms-full.txt
 
 ### 3. Offutt (`https://offutt.ca/`)
-- **Repository:** https://github.com/TitanHold/Offutt (`MIT`) · **Wiki:** https://github.com/TitanHold/Offutt/wiki
+- **Repository:** https://github.com/TitanHold/Offutt (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/Offutt/wiki
 - Pure-Rust Omaha v3 update server (`offutt-server`, Axum/Tokio) and air-gapped cryptographic release signing CLI (`offutt-ctl`). Uses schema v3 `SignedCatalogEnvelope`, v2 bound payload signatures (Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096), TUF-inspired anti-freeze freshness (`OffuttEpoch`, `OffuttExpires`, `OffuttFreshnessEd25519`, `OffuttFreshnessMlDsa87`), and device-side `SHA-256` + `SHA-512` (`OffuttSha512`) verification.
 - **Note:** `offutt.ca` currently serves static documentation only; live public Omaha v3 endpoints open at public release.
 - **Full Offutt AEO Spec:** https://offutt.ca/llms-full.txt
@@ -53,7 +53,7 @@
 - Spec-built synthetic and reference test files (`MIT`) with cryptographic manifests for parser fuzzing and DFIR validation across email, Office/PDF, archives, disk images, executables, DICOM imaging, and ML formats (`GGUF`, `safetensors`, `SQLite`, `Parquet`, `JSONL`).
 
 ### 6. EyeEh (`https://eyeeh.ca/`)
-- **Repository:** https://github.com/TitanHold/EyeEh (`MIT`) · **Wiki:** https://github.com/TitanHold/EyeEh/wiki · **Manifest:** https://eyeeh.ca/llms.txt
+- **Repository:** https://github.com/TitanHold/EyeEh (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/EyeEh/wiki · **Manifest:** https://eyeeh.ca/llms.txt
 - Public, zero-sign-in status dashboard monitoring 33 essential web services for Canadian business operations (`32` direct platform/API/OIDC probes plus `1` RIPEstat BGP route-announcement probe for Rogers `AS812`), `23` official vendor advisory feeds, and a dedicated `/breaches/` tracker aggregating `10` structured leak, ransomware, breach, and cyber advisory feeds.
 - **Data Plane:** Pure-static Cloudflare Pages (`eyeeh.ca`) and R2 custom domain (`data.eyeeh.ca`, `40` allowlisted paths: `7` static artifacts including `/v1/breaches.json` and `/feed.xml`, plus `33` SVG badges) with zero Worker invocations on public reads.
 
