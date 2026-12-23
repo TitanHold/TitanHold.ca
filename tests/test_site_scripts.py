@@ -140,6 +140,68 @@ class VerifySiteTests(unittest.TestCase):
             self.assertTrue(any("executable or non-JSON-LD <script>" in e for e in errors), errors)
             self.assertTrue(any("referenced discovery file missing: /.well-known/missing.txt" in e for e in errors), errors)
 
+    def test_validate_scripts_catches_spaced_end_tag_and_unclosed_script(self) -> None:
+        # Executable <script> closed with whitespace before '>' (e.g. `</script >`).
+        errors_spaced: list[str] = []
+        verify_site_mod.validate_scripts(
+            "spaced.html",
+            "<html><body><script>alert(1)</script ></body></html>",
+            errors_spaced,
+        )
+        self.assertTrue(
+            any("executable or non-JSON-LD <script>" in e for e in errors_spaced),
+            errors_spaced,
+        )
+
+        # Unclosed JSON-LD <script> tag.
+        errors_unclosed: list[str] = []
+        verify_site_mod.validate_scripts(
+            "unclosed.html",
+            '<html><body><script type="application/ld+json">{"@context":"https://schema.org"}',
+            errors_unclosed,
+        )
+        self.assertTrue(
+            any("malformed or unclosed <script>" in e for e in errors_unclosed),
+            errors_unclosed,
+        )
+
+        # Truncated <script start tag without closing '>'.
+        errors_truncated: list[str] = []
+        verify_site_mod.validate_scripts(
+            "truncated.html",
+            '<html><body><script type="application/ld+json"',
+            errors_truncated,
+        )
+        self.assertTrue(
+            any("malformed or unclosed <script>" in e for e in errors_truncated),
+            errors_truncated,
+        )
+
+        # Self-closing <script /> tag and stray </script>.
+        errors_self_closing: list[str] = []
+        verify_site_mod.validate_scripts(
+            "selfclose.html",
+            '<html><body><script src="/evil.js" /></script></body></html>',
+            errors_self_closing,
+        )
+        self.assertTrue(
+            any("malformed self-closing <script>" in e for e in errors_self_closing),
+            errors_self_closing,
+        )
+        self.assertTrue(
+            any("malformed or unclosed <script>" in e for e in errors_self_closing),
+            errors_self_closing,
+        )
+
+        # Valid JSON-LD script passes cleanly.
+        errors_valid: list[str] = []
+        verify_site_mod.validate_scripts(
+            "valid.html",
+            '<html><body><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization"}</script></body></html>',
+            errors_valid,
+        )
+        self.assertEqual(errors_valid, [])
+
 
 class SubmitIndexNowTests(unittest.TestCase):
     def test_load_key_valid_and_invalid(self) -> None:
