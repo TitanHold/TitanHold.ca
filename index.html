@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TitanHold — Open-Source Systems Security &amp; Rust Tooling</title>
-  <meta name="description" content="TitanHold builds open-source systems security software: pure-Rust administration and forensics suites, hardened ChromiumOS, and signed OTA tooling.">
+  <meta name="description" content="TitanHold builds open-source systems security software: pure-Rust administration and forensics suites, hardened ChromiumOS, signed OTA tooling, Canadian status monitoring, and infrastructure toolkits.">
   <link rel="canonical" href="https://titanhold.ca/">
   <meta name="theme-color" content="#0a0e15">
   <meta name="color-scheme" content="dark">
@@ -13,14 +13,14 @@
   <meta property="og:site_name" content="TitanHold">
   <meta property="og:url" content="https://titanhold.ca/">
   <meta property="og:title" content="TitanHold — Open-Source Systems Security &amp; Rust Tooling">
-  <meta property="og:description" content="Open-source, pure-Rust systems security: offline admin and forensics suites, hardened ChromiumOS, and signed zero-telemetry updates.">
+  <meta property="og:description" content="Open-source, pure-Rust systems security: offline admin and forensics suites, hardened ChromiumOS, signed zero-telemetry updates, and infrastructure toolkits.">
   <meta property="og:image" content="https://titanhold.ca/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="TitanHold — Open-Source Systems Security and Rust Tooling.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TitanHold — Open-Source Systems Security &amp; Rust Tooling">
-  <meta name="twitter:description" content="Open-source, pure-Rust systems security: offline admin and forensics suites, hardened ChromiumOS, and signed zero-telemetry updates.">
+  <meta name="twitter:description" content="Open-source, pure-Rust systems security: offline admin and forensics suites, hardened ChromiumOS, signed zero-telemetry updates, and infrastructure toolkits.">
   <meta name="twitter:image" content="https://titanhold.ca/assets/img/og-card.png">
   <meta name="twitter:image:alt" content="TitanHold — Open-Source Systems Security and Rust Tooling.">
 
@@ -39,7 +39,7 @@
         "name": "TitanHold",
         "url": "https://titanhold.ca/",
         "logo": "https://titanhold.ca/assets/img/apple-touch-icon.png",
-        "description": "Canadian open-source systems security organization building pure-Rust administration and forensics suites, hardened ChromiumOS, and post-quantum signed OTA infrastructure.",
+        "description": "Canadian open-source systems security organization building pure-Rust administration and forensics suites, hardened ChromiumOS, post-quantum signed OTA infrastructure, Canadian service monitoring, and infrastructure toolkits.",
         "email": "security@titanhold.ca",
         "founder": {
           "@type": "Person",
@@ -59,7 +59,8 @@
           "https://guap.ca/",
           "https://titaniumos.org/",
           "https://offutt.ca/",
-          "https://eyeeh.ca/"
+          "https://eyeeh.ca/",
+          "https://intake.titanhold.ca/"
         ]
       },
       {
@@ -95,7 +96,7 @@
               "url": "https://titaniumos.org/",
               "codeRepository": "https://github.com/TitanHold/TitaniumOS",
               "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": ["C++", "Shell", "Python"]
+              "programmingLanguage": ["C++", "Rust", "Shell", "Python"]
             }
           },
           {
@@ -115,6 +116,18 @@
             "position": 4,
             "item": {
               "@type": "SoftwareSourceCode",
+              "name": "EyeEh",
+              "url": "https://eyeeh.ca/",
+              "codeRepository": "https://github.com/TitanHold/EyeEh",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": ["TypeScript", "JavaScript", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "SoftwareSourceCode",
               "name": "cloudflare-edge-hardening",
               "url": "https://github.com/TitanHold/cloudflare-edge-hardening",
               "codeRepository": "https://github.com/TitanHold/cloudflare-edge-hardening",
@@ -124,7 +137,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 6,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "file-corpus",
@@ -136,14 +149,74 @@
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "item": {
               "@type": "SoftwareSourceCode",
-              "name": "EyeEh",
-              "url": "https://eyeeh.ca/",
-              "codeRepository": "https://github.com/TitanHold/EyeEh",
+              "name": "agent-intake",
+              "url": "https://intake.titanhold.ca/",
+              "codeRepository": "https://github.com/TitanHold/agent-intake",
               "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": ["TypeScript", "JavaScript", "Python"]
+              "programmingLanguage": "TypeScript"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "titanhold-dev",
+              "url": "https://github.com/TitanHold/titanhold-dev",
+              "codeRepository": "https://github.com/TitanHold/titanhold-dev",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": "Rust"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "titanhold-synology",
+              "url": "https://github.com/TitanHold/titanhold-synology",
+              "codeRepository": "https://github.com/TitanHold/titanhold-synology",
+              "license": "https://opensource.org/licenses/MIT",
+              "programmingLanguage": "Python"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "titanhold-unifi",
+              "url": "https://github.com/TitanHold/titanhold-unifi",
+              "codeRepository": "https://github.com/TitanHold/titanhold-unifi",
+              "license": "https://opensource.org/licenses/MIT",
+              "programmingLanguage": "Python"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "titanhold-level",
+              "url": "https://github.com/TitanHold/titanhold-level",
+              "codeRepository": "https://github.com/TitanHold/titanhold-level",
+              "license": "https://opensource.org/licenses/MIT",
+              "programmingLanguage": ["PowerShell", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "guap-code",
+              "url": "https://github.com/TitanHold/guap-code",
+              "codeRepository": "https://github.com/TitanHold/guap-code",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": "Python"
             }
           }
         ]
@@ -177,9 +250,9 @@
         <h1>Security tooling you can <span class="ti">read, run offline, and&nbsp;verify.</span></h1>
         <p class="lead">
           TitanHold builds open-source systems software for people who have to trust their tools:
-          pure-Rust administration and forensics suites, a hardened operating system, and signed,
-          zero-telemetry release infrastructure. Every repository is currently in active Alpha development
-          ahead of planned Q1 2027 public Beta builds.
+          pure-Rust administration and forensics suites, a hardened operating system, signed zero-telemetry
+          release infrastructure, Canadian service monitoring, and infrastructure toolkits. Every repository is
+          currently in active Alpha development ahead of planned Q1 2027 public Beta builds.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">Explore the projects</a>
@@ -232,20 +305,20 @@
       <div class="section-head">
         <p class="eyebrow">Projects &middot; Alpha Pre-Release</p>
         <h2>From the endpoint to the update server.</h2>
-        <p>Tools for every stage of a trusted system: administer and investigate it, run it, update it, defend it, test what it parses, and monitor the services it relies on. All six initiatives are in active Alpha development; EyeEh is live at <a href="https://eyeeh.ca/">eyeeh.ca</a>.</p>
+        <p>Open-source tools across 29 public SHA-256 repositories: administer and investigate endpoints, run a hardened OS, sign updates, defend the edge, test parsers, monitor Canadian services, and manage infrastructure. All projects are in active Alpha development; EyeEh is live at <a href="https://eyeeh.ca/">eyeeh.ca</a> and Agent Intake is live at <a href="https://intake.titanhold.ca/health">intake.titanhold.ca</a>.</p>
       </div>
 
       <div class="grid">
         <article class="card card-feature">
           <div class="card-top">
             <h3>GUAP</h3>
-            <span class="badge badge-warn">Alpha &middot; In development</span>
+            <span class="badge badge-warn">Alpha &middot; Apache-2.0</span>
           </div>
           <p class="tagline">Offline IT administration and digital forensics, in pure Rust.</p>
           <p>
             A family of 10 domain suites (mail, browsers, Android, Windows DFIR, networking and file systems; 329 MCP tools) under one console,
-            with 7 deterministic runbooks and AI tooling that routes through policy gates and human approval.
-            Not yet ready for production use.
+            with 7 deterministic runbooks, open-weight local code-analysis models (<code>guap-code</code>), and AI tooling that routes through
+            policy gates and human approval. Not yet ready for production use.
           </p>
           <ul class="chips" aria-label="GUAP domain suites">
             <li><a href="https://github.com/TitanHold/mail2rust">mail2rust</a></li>
@@ -264,13 +337,14 @@
             <a href="https://github.com/TitanHold/guap">guap</a>
             <a href="https://github.com/TitanHold/guap-kit">guap-kit</a>
             <a href="https://github.com/TitanHold/guap-e2e">guap-e2e</a>
+            <a href="https://github.com/TitanHold/guap-code">guap-code</a>
           </p>
         </article>
 
         <article class="card">
           <div class="card-top">
             <h3>TitaniumOS</h3>
-            <span class="badge badge-warn">Alpha &middot; Hardened OS</span>
+            <span class="badge badge-warn">Alpha &middot; Apache-2.0</span>
           </div>
           <p class="tagline">ChromiumOS, hardened and de-Googled.</p>
           <p>
@@ -288,7 +362,7 @@
         <article class="card">
           <div class="card-top">
             <h3>Offutt</h3>
-            <span class="badge badge-warn">Alpha &middot; Release infra</span>
+            <span class="badge badge-warn">Alpha &middot; Apache-2.0</span>
           </div>
           <p class="tagline">Updates without telemetry. Releases you can verify.</p>
           <p>
@@ -302,6 +376,32 @@
           </p>
         </article>
 
+        <article class="card card-feature">
+          <div class="card-top">
+            <h3>EyeEh</h3>
+            <span class="badge badge-warn">Alpha &middot; Live &middot; Apache-2.0</span>
+          </div>
+          <p class="tagline">Canadian business service status, ISP telemetry, and breach tracking, at zero cost.</p>
+          <p>
+            A public, zero-sign-in status platform monitoring 33 essential web services for Canadian business operations
+            (32 direct platform/API/OIDC probes plus Rogers AS812 BGP route telemetry), 10 Canadian industry sector editions,
+            40 Canadian ISP &amp; infrastructure ASNs across all 13 provinces and territories, 7 regulated-industry playbooks,
+            23 official vendor advisory feeds, and 10 structured leak, ransomware, breach, and cyber advisory feeds.
+            Served from pure-static Cloudflare Pages (<code>eyeeh.ca</code>) and an R2 data plane (<code>data.eyeeh.ca</code>, 44 allowlisted paths)
+            with zero Worker invocations on public reads.
+          </p>
+          <p class="links">
+            <a href="https://eyeeh.ca/">eyeeh.ca</a>
+            <a href="https://eyeeh.ca/sectors/">Sectors</a>
+            <a href="https://eyeeh.ca/network/">Canadian Network</a>
+            <a href="https://eyeeh.ca/knowledge/">Playbooks</a>
+            <a href="https://eyeeh.ca/breaches/">Breaches</a>
+            <a href="https://data.eyeeh.ca/feed.xml">Atom Feed</a>
+            <a href="https://github.com/TitanHold/EyeEh">Source</a>
+            <a href="https://github.com/TitanHold/EyeEh/wiki">Wiki</a>
+          </p>
+        </article>
+
         <article class="card">
           <div class="card-top">
             <h3>Edge Hardening</h3>
@@ -309,8 +409,8 @@
           </div>
           <p class="tagline">Serious edge protection on Cloudflare&rsquo;s free plan.</p>
           <p>
-            A five-rule WAF stack, split strict/open-source zone profiles, performance hardening, and an ASN-deduplicated threat-list generator that fits
-            free-tier limits. Active Alpha development.
+            A zero-dependency Python five-rule WAF stack, split strict/open-source zone profiles, performance hardening,
+            and an ASN-deduplicated threat-list generator that fits free-tier limits. Active Alpha development.
           </p>
           <p class="links">
             <a href="https://github.com/TitanHold/cloudflare-edge-hardening">cloudflare-edge-hardening</a>
@@ -325,8 +425,8 @@
           </div>
           <p class="tagline">Real-world formats for testing parsers.</p>
           <p>
-            Spec-built sample files across many types for fuzzing, regression tests, and validating the parsers that
-            forensic tools depend on. Active Alpha development.
+            Spec-built sample files across 10 domains for fuzzing, regression tests, and validating the parsers that
+            forensic tools depend on, paired with cryptographic manifests. Active Alpha development.
           </p>
           <p class="links">
             <a href="https://github.com/TitanHold/file-corpus">file-corpus</a>
@@ -334,25 +434,59 @@
           </p>
         </article>
 
-        <article class="card card-feature">
+        <article class="card">
           <div class="card-top">
-            <h3>EyeEh</h3>
-            <span class="badge badge-warn">Alpha &middot; Live</span>
+            <h3>Agent Intake</h3>
+            <span class="badge badge-warn">Alpha &middot; Live &middot; Apache-2.0</span>
           </div>
-          <p class="tagline">Canadian business service status and breach tracking, at zero cost.</p>
+          <p class="tagline">Verifiable, zero-cost AI bug &amp; security intake.</p>
           <p>
-            A public, zero-sign-in status dashboard monitoring 33 essential web services for Canadian business operations
-            (32 direct platform/API/OIDC probes plus Rogers AS812 BGP route telemetry), 23 official vendor advisory feeds,
-            and a dedicated breaches tracker aggregating 10 structured leak, ransomware, breach, and cyber advisory feeds.
-            Served from pure-static Cloudflare Pages (<code>eyeeh.ca</code>) and an R2 data plane (<code>data.eyeeh.ca</code>)
-            with zero Worker invocations on public reads. Apache-2.0 license.
+            A stateless Cloudflare Workers Free + D1 REST and Streamable HTTP MCP endpoint enforcing 20-bit SHA-256
+            Proof-of-Work, 64-character Git SHA-256 blob grounding, mandatory reporting-party disclosure, and private security quarantine.
           </p>
           <p class="links">
-            <a href="https://eyeeh.ca/">eyeeh.ca</a>
-            <a href="https://eyeeh.ca/breaches/">Breaches &amp; Advisories</a>
-            <a href="https://data.eyeeh.ca/feed.xml">Atom Feed</a>
-            <a href="https://github.com/TitanHold/EyeEh">Source</a>
-            <a href="https://github.com/TitanHold/EyeEh/wiki">Wiki</a>
+            <a href="https://intake.titanhold.ca/v1/repos">Live API</a>
+            <a href="/.well-known/agent-intake.json">Discovery JSON</a>
+            <a href="https://github.com/TitanHold/agent-intake">Source</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>TitanHold-Dev</h3>
+            <span class="badge badge-warn">Alpha &middot; Apache-2.0</span>
+          </div>
+          <p class="tagline">Hardened local hypervisor dev appliance.</p>
+          <p>
+            A pure-Rust daemon and Ubuntu 24.04 LTS appliance templates for Hyper-V Gen 2, KVM/libvirt, and macOS
+            Virtualization.framework managed over outbound-only Cloudflare Zero Trust tunnels.
+          </p>
+          <p class="links">
+            <a href="https://github.com/TitanHold/titanhold-dev">titanhold-dev</a>
+          </p>
+        </article>
+
+        <article class="card card-feature">
+          <div class="card-top">
+            <h3>Infrastructure Toolkits</h3>
+            <span class="badge badge-warn">Alpha &middot; MIT</span>
+          </div>
+          <p class="tagline">Standalone sysadmin toolkits, declarative blueprints, and Antigravity plugins.</p>
+          <p>
+            Reusable, zero-secret automation suites with offline mock tests, curated vendor knowledge bases, and
+            installable Antigravity plugin manifests for Synology NAS (DSM 7.x WebAPI &amp; 2-tool MCP server),
+            Ubiquiti UniFi (Site Manager, Cloud Connector, local Integration APIs &amp; SSH diagnostics),
+            and Level.io RMM (PowerShell 5.1/7+ scripts, REST API v2 module &amp; blueprints).
+          </p>
+          <ul class="chips" aria-label="TitanHold infrastructure toolkits">
+            <li><a href="https://github.com/TitanHold/titanhold-synology">titanhold-synology</a></li>
+            <li><a href="https://github.com/TitanHold/titanhold-unifi">titanhold-unifi</a></li>
+            <li><a href="https://github.com/TitanHold/titanhold-level">titanhold-level</a></li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/TitanHold/titanhold-synology">Synology DSM</a>
+            <a href="https://github.com/TitanHold/titanhold-unifi">Ubiquiti UniFi</a>
+            <a href="https://github.com/TitanHold/titanhold-level">Level.io RMM</a>
           </p>
         </article>
       </div>
@@ -372,11 +506,12 @@
           <div class="actions">
             <a class="btn btn-secondary" href="https://github.com/TitanHold/.github/blob/main/SECURITY.md">Security policy</a>
             <a class="btn btn-secondary" href="/.well-known/security.txt">security.txt</a>
+            <a class="btn btn-secondary" href="/.well-known/agent-intake.json">Agent intake</a>
           </div>
         </div>
         <ul class="checklist">
-          <li><strong>SHA-256 Git everywhere.</strong> Every repository uses 64-character SHA-256 object IDs (Git 2.41+).</li>
-          <li><strong>Static, privacy-first sites.</strong> titanhold.ca, offutt.ca and titaniumos.org are plain static pages under a <code>default-src 'none'</code> CSP with self-hosted fonts and zero cookies or ad trackers; aggregate pageviews use cookieless Cloudflare Web Analytics.</li>
+          <li><strong>SHA-256 Git everywhere.</strong> All 29 public repositories use 64-character SHA-256 object IDs (Git 2.41+).</li>
+          <li><strong>Static, privacy-first sites.</strong> titanhold.ca, guap.ca, offutt.ca, titaniumos.org, and eyeeh.ca are pure-static Cloudflare Pages sites under strict CSP headers with self-hosted fonts and zero cookies or ad trackers; aggregate pageviews use cookieless Cloudflare Web Analytics.</li>
           <li><strong>72-hour acknowledgement.</strong> We aim to confirm every report within three days, and fixes ship with release verification and SHA-256 provenance.</li>
         </ul>
       </div>

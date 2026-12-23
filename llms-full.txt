@@ -1,6 +1,6 @@
-# TitanHold — Full Ecosystem Reference
+# TitanHold — Complete Organization Technical Specification (`llms-full.txt`)
 
-> **Status: Alpha — Active Development, Not Ready for Public Use.** Every repository in the `TitanHold` organization is in Alpha and under active development. No production binary builds or live public `offutt.ca` update catalogs are published yet; Beta builds are planned for **Q1 2027**.
+> **Status: Alpha — Active Development, Not Ready for Public Use.** Every repository in the TitanHold organization is under active development and verification; APIs, CLI flags, schemas, and packaging formats may change without notice. Public Beta builds are planned for **Q1 2027**.
 
 ## Organization Overview
 
@@ -8,54 +8,74 @@
 - **Location:** Canada
 - **Founder / Maintainer:** Andrew D. Paolucci ([andrew.paolucci.ca](https://andrew.paolucci.ca/))
 - **Canonical Website:** https://titanhold.ca/
-- **GitHub Organization:** https://github.com/TitanHold (20 public repositories, all using Git SHA-256 object format requiring Git 2.41+)
-- **Core Principles:**
-  1. **Memory-safe by default:** Core systems and forensic parsers are implemented in pure Rust; untrusted-input parsers forbid `unsafe`.
-  2. **Offline and private:** Software runs locally with zero mandatory cloud accounts and zero software telemetry; the documentation websites (`titanhold.ca`, `offutt.ca`, `titaniumos.org`) use a strict `default-src 'none'` CSP with self-hosted fonts, zero cookies/ad trackers, and cookieless Cloudflare Web Analytics for aggregate traffic metrics.
-  3. **Verifiable end to end:** Verified boot (`dm-verity` + custom UEFI Secure Boot keys), pinned-manifest builds, hybrid Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096 signed releases, Merkle custody manifests, and SHA-256 Git repositories.
-  4. **Honest about status:** Every public property states its exact lifecycle stage (`Planned`, `Alpha`, `Beta`, or `Stable`).
+- **GitHub Organization:** https://github.com/TitanHold (29 public repositories)
+- **Git Provenance Standard:** All public `TitanHold` repositories use Git's **SHA-256 object format** (`hash_algorithm: sha256`, 64-character object IDs; requires Git 2.41+).
+- **Licensing Standard:** `Apache-2.0` for core Rust systems, OS, cryptography, live security/intake services, and open-weight model pipelines; `MIT` for admin toolkits, Antigravity plugins, edge scripts, synthetic corpora, Python companion tools, and static websites.
+- **Website Architecture:** `titanhold.ca`, `guap.ca`, `offutt.ca`, `titaniumos.org`, and `eyeeh.ca` are pure-static Cloudflare Pages deployments with zero Cloudflare Workers/Functions on public reads, strict Content Security Policy headers (`default-src 'none'` on doc/org sites), self-hosted fonts, and cookieless Cloudflare Web Analytics (no cookies or ad trackers).
 
-## Active Public Projects (All Alpha)
+## Core Principles
+
+1. **Memory-Safe by Default:** Core systems and forensic tooling are written in pure Rust; untrusted-input parsers (such as the `sys2rust` PE32/PE32+/.NET analyzer) enforce `#![forbid(unsafe_code)]`.
+2. **Offline & Private:** Single-machine administration and OS tooling with zero accounts, zero cloud dependency, and zero telemetry.
+3. **Verifiable End to End:** Verified boot (`dm-verity`), pinned-manifest builds, hybrid Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096 signed releases, SHA-512 payload verification, and SHA-256 Git commit history.
+4. **Honest About Status:** Every project declares its Alpha maturity explicitly and separates implemented capabilities from planned milestones.
+
+## Open-Source Portfolio
 
 ### 1. GUAP — Generalized Utility & Administration Platform (`https://guap.ca/`)
-- **Flagship Appliance:** `TitanHold/guap` (7 pure-Rust crates, 7 deterministic runbooks including offline USB forensics Runbook #7, 6 meta-tools, loopback-only local GGUF LLM routing, Approval Cards, dual Win32/Iced consoles).
-- **Shared Foundation:** `TitanHold/guap-kit` (6 pure-Rust crates: `guap-table`, `guap-export`, `guap-mcp`, `guap-gui-win32`, `guap-gui-iced`, `guap-volume`).
-- **E2E Harness & R4 Scanner:** `TitanHold/guap-e2e` (4 crates, 79 deterministic synthetic fixtures, 396 opaque-box checks, 56 automated R4 clean-room compliance rules).
-- **10 Domain Suites (329 MCP tools total: 250 Read-Only + 79 Mutating):**
-  - `mail2rust` (15 MCP tools, Rust `[MS-PST]` & mailbox migration)
+- **Flagship Repositories (`Apache-2.0`):**
+  - `guap`: Offline AI & IT administration appliance federating all 10 domain suites behind 7 deterministic runbooks, a 6-meta-tool policy-gated MCP router with human approval and rollback, and dual Win32/Iced consoles.
+  - `guap-kit`: Shared 6-crate pure-Rust foundation (`guap-table`, `guap-export`, `guap-mcp`, `guap-gui-win32`, `guap-gui-iced`, `guap-volume`) with SHA-256/SHA-512 Merkle custody manifests.
+  - `guap-e2e`: Cross-workspace 4-tier opaque-box verification harness, synthetic binary fixtures, and clean-room (R4) compliance scanner.
+  - `guap-code`: Open-weight Rust-first code-analysis model training pipeline emitting GGUF models for the containable local GUAP stack.
+- **Domain Suites (`329` MCP tools total: `250` read-only, `79` mutating):**
+  - `robocopy2rust` (9 MCP tools, mandatory dry-run guards for `/MIR`/`/PURGE`/`/MOVE`)
+  - `mail2rust` (15 MCP tools, native pure-Rust `[MS-PST]` writer, MBOX/Maildir/MSG/OLM/EML)
   - `mail2mail` (8 MCP tools: 4 RO + 4 Mut, Python 3.10+ MIT email/JMAP converter)
-  - `chrome2rust` (29 MCP tools: 27 RO + 2 opt-in Mut, multi-browser cache/profile forensics & media carver)
-  - `robocopy2rust` (9 MCP tools, native Win32/Iced Robocopy orchestrator & offline log auditor)
-  - `android2rust` (13 MCP tools, ADB/Fastboot orchestrator & offline `.apk`/`.ab`/ABX/SQLite forensics)
-  - `forensics2rust` (45 RO MCP tools, strictly read-only Windows DFIR for EVTX/Registry/SRUM/Prefetch/MDMP)
-  - `winctl2rust` (40 MCP tools, non-hooking Windows command, CoreAudio, and DDC/CI display suite)
-  - `net2rust` (68 MCP tools, sockets/routes, zero-driver NDIS ETW/PCAP capture, LAN/OSINT/Wi-Fi/BLE diagnostics)
-  - `sys2rust` (70 MCP tools, processes/handles/SCM/SMBIOS/ACPI and `#![forbid(unsafe_code)]` PE32/PE32+/.NET analyzer)
-  - `fs2rust` (32 MCP tools, file search, multi-algorithm hashing, NTFS `$UsnJrnl`/ADS/SMART, structured data)
-- **Full GUAP AEO Catalog:** https://guap.ca/llms-full.txt
+  - `chrome2rust` (29 MCP tools, read-only multi-browser cache/profile forensics & media carving)
+  - `android2rust` (13 MCP tools, ADB/Fastboot orchestrator & offline APK/`.ab`/ABX forensics)
+  - `forensics2rust` (45 tools, strictly read-only Windows DFIR: EVTX, offline registry hives, SRUM/ESE, crash dumps)
+  - `winctl2rust` (40 MCP tools, non-hooking Windows automation, CoreAudio, DDC/CI & VESA EDID)
+  - `net2rust` (68 MCP tools, sockets/routes, NDIS ETW & PCAP/PCAPNG, LAN discovery, offline OSINT, Wi-Fi/BLE)
+  - `sys2rust` (70 MCP tools, processes/handles/services/WMI/SMBIOS/ACPI, `#![forbid(unsafe_code)]` PE32/PE32+/.NET analyzer)
+  - `fs2rust` (32 MCP tools, file search, multi-hash, NTFS `$UsnJrnl`/ADS/SMART, CSV/EXIF/HTML/vCard)
+- **Full GUAP AEO Spec:** https://guap.ca/llms-full.txt
 
-### 2. TitaniumOS (`https://titaniumos.org/`) & Titanium RoT (`https://titaniumos.org/rot`)
+### 2. TitaniumOS (`https://titaniumos.org/`)
 - **Repository:** https://github.com/TitanHold/TitaniumOS (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/TitaniumOS/wiki
-- Security-hardened, de-Googled ChromiumOS fork (`amd64-generic` -> `amd64-titanium`) using an ordered 12-patch upstream series (`0001`–`0012`), offline pure-TPM 2.0 `cryptohome` accounts, Linux 6.6 LTS KSPP kernel hardening (`CONFIG_CFI_CLANG=y`, `CONFIG_MODULE_SIG_FORCE=y`, `lockdown=confidentiality`), selective `hardened_malloc` preloading on 10 core system daemons, Vanadium-aligned Chromium policies, `crosvm` VM network isolation, and Hyper-V Gen 2 / bare-metal workflows.
-- **Titanium RoT (Planned / Architectural Spec):** Open-source hardware Platform Root of Trust (`STM32H723` + SPI TPM 2.0 + USB HSM) for pre-boot SPI BIOS flash verification and out-of-band attestation on commodity x86_64 PCs.
+- Security-hardened, de-Googled ChromiumOS fork (`amd64-titanium`) with offline TPM 2.0 `cryptohome` accounts, Linux 6.6 LTS KSPP kernel hardening, selective `hardened_malloc` preloading, Vanadium-aligned Chromium policies, `crosvm` VM isolation, and planned **Titanium RoT** (`https://titaniumos.org/rot`) hardware companion.
 - **Full TitaniumOS AEO Spec:** https://titaniumos.org/llms-full.txt
 
 ### 3. Offutt (`https://offutt.ca/`)
 - **Repository:** https://github.com/TitanHold/Offutt (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/Offutt/wiki
-- Pure-Rust Omaha v3 update server (`offutt-server`, Axum/Tokio) and air-gapped cryptographic release signing CLI (`offutt-ctl`). Uses schema v3 `SignedCatalogEnvelope`, v2 bound payload signatures (Ed25519 + NIST FIPS 204 ML-DSA-87 + RSA-4096), TUF-inspired anti-freeze freshness (`OffuttEpoch`, `OffuttExpires`, `OffuttFreshnessEd25519`, `OffuttFreshnessMlDsa87`), and device-side `SHA-256` + `SHA-512` (`OffuttSha512`) verification.
+- Pure-Rust Omaha v3 update server (`offutt-server`) and air-gapped signing CLI (`offutt-ctl`) supporting hybrid Ed25519 + ML-DSA-87 (NIST FIPS 204) + RSA-4096 signed catalogs and SHA-512 payload verification.
 - **Note:** `offutt.ca` currently serves static documentation only; live public Omaha v3 endpoints open at public release.
 - **Full Offutt AEO Spec:** https://offutt.ca/llms-full.txt
 
-### 4. Cloudflare Edge Hardening (`https://github.com/TitanHold/cloudflare-edge-hardening`)
+### 4. EyeEh (`https://eyeeh.ca/`)
+- **Repository:** https://github.com/TitanHold/EyeEh (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/EyeEh/wiki · **Manifest:** https://eyeeh.ca/llms.txt
+- Public, zero-sign-in status platform monitoring 33 essential web services for Canadian business operations (`32` direct platform/API/OIDC probes plus `1` RIPEstat BGP route-announcement probe for Rogers `AS812`), `10` Canadian industry sector editions (`/sectors/`), `40` Canadian ISP & infrastructure ASNs across all `13` provinces and territories (`/network/`), `7` regulated-industry playbooks (`/knowledge/`), `23` official vendor advisory feeds, and a dedicated `/breaches/` tracker aggregating `10` structured leak, ransomware, breach, and cyber advisory feeds.
+- **Data Plane:** Pure-static Cloudflare Pages (`eyeeh.ca`) and R2 custom domain (`data.eyeeh.ca`, `44` allowlisted paths: `11` static artifacts including `/v1/status.json`, `/v1/breaches.json`, `/v1/network-ca.json`, `/feed.xml`, `/rss.xml`, `/breaches.xml`, `/network.xml`, plus `33` SVG badges) with zero Worker invocations on public reads.
+
+### 5. Cloudflare Edge Hardening (`https://github.com/TitanHold/cloudflare-edge-hardening`)
 - Zero-dependency Python toolkit (`MIT`) configuring Cloudflare Free-plan TLS, strict headers, Bot Management, rate limits, split `strict` / `open_source` WAF rule stacks, and an ASN-deduplicated `<10,000`-entry IP threat list.
 
-### 5. File Corpus (`https://github.com/TitanHold/file-corpus`)
-- Spec-built synthetic and reference test files (`MIT`) with cryptographic manifests for parser fuzzing and DFIR validation across email, Office/PDF, archives, disk images, executables, DICOM imaging, and ML formats (`GGUF`, `safetensors`, `SQLite`, `Parquet`, `JSONL`).
+### 6. File Corpus (`https://github.com/TitanHold/file-corpus`)
+- Spec-built synthetic and reference test files (`MIT`) with cryptographic manifests for parser fuzzing and DFIR validation across 10 file domains: email, Office/PDF, archives, disk images, executables, DICOM imaging, ML formats (`GGUF`, `safetensors`), SQLite, Parquet, and config text.
 
-### 6. EyeEh (`https://eyeeh.ca/`)
-- **Repository:** https://github.com/TitanHold/EyeEh (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/EyeEh/wiki · **Manifest:** https://eyeeh.ca/llms.txt
-- Public, zero-sign-in status dashboard monitoring 33 essential web services for Canadian business operations (`32` direct platform/API/OIDC probes plus `1` RIPEstat BGP route-announcement probe for Rogers `AS812`), `23` official vendor advisory feeds, and a dedicated `/breaches/` tracker aggregating `10` structured leak, ransomware, breach, and cyber advisory feeds.
-- **Data Plane:** Pure-static Cloudflare Pages (`eyeeh.ca`) and R2 custom domain (`data.eyeeh.ca`, `40` allowlisted paths: `7` static artifacts including `/v1/breaches.json` and `/feed.xml`, plus `33` SVG badges) with zero Worker invocations on public reads.
+### 7. Agent Intake (`https://github.com/TitanHold/agent-intake`)
+- Zero-cost Cloudflare Workers Free + D1 REST and stateless Streamable HTTP MCP intake (`Apache-2.0`, live at `https://intake.titanhold.ca`) for machine-verifiable AI/agent bug, security, improvement, and documentation reports across public TitanHold SHA-256 repositories.
+
+### 8. TitanHold-Dev (`https://github.com/TitanHold/titanhold-dev`)
+- Hardened multi-hypervisor Google Antigravity development appliance (`Apache-2.0`, Rust `titanhold-devd` daemon + Ubuntu 24.04 LTS templates for Hyper-V Gen 2, KVM/libvirt, and macOS `vz`) managed over outbound-only Cloudflare Zero Trust tunnels.
+
+### 9. Infrastructure Toolkits & Antigravity Plugins (`MIT`)
+- **`titanhold-synology`** (`https://github.com/TitanHold/titanhold-synology`): Zero-dependency Synology NAS (DSM 7.x) Python WebAPI toolkit, 2-tool MCP server (`syno_search`, `syno_execute`), BusyBox `ash` Task Scheduler scripts, blueprints, and offline TLS mock server.
+- **`titanhold-unifi`** (`https://github.com/TitanHold/titanhold-unifi`): Ubiquiti UniFi Site Manager API, Cloud Connector proxy, local Integration APIs (Network, Protect, Access, InnerSpace, Talk, Connect, Mobility), legacy SSH/CLI diagnostics, knowledge base, and container smoke labs.
+- **`titanhold-level`** (`https://github.com/TitanHold/titanhold-level`): Level.io RMM PowerShell 5.1/7+ endpoint scripts, `LevelRmm` REST API v2 module, declarative blueprints, offline mock API server, and knowledge base.
+
+### 10. Public Static Website Repositories (`MIT`)
+- `TitanHold/TitanHold.ca` (`https://titanhold.ca/`), `TitanHold/guap.ca` (`https://guap.ca/`), `TitanHold/TitaniumOS.org` (`https://titaniumos.org/`), and `TitanHold/Offutt.ca` (`https://offutt.ca/`).
 
 ## Autonomous / AI Agent Issue Intake
 
