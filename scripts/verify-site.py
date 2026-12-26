@@ -8,7 +8,9 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shlex
 import sys
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -207,12 +209,115 @@ def validate_indexnow_key(key_path: Path, errors: list[str]) -> None:
         errors.append(f"{key_path.name}: filename does not match key content {key!r}")
 
 
+class _HtmlAttributeAndLinkAuditor(HTMLParser):
+    """Audit HTML tags for inline style/on* handlers, unsafe URIs, ids, and href/src refs."""
+
+    def __init__(self, html_name: str, errors: list[str]) -> None:
+        super().__init__(convert_charrefs=True)
+        self._html_name = html_name
+        self._errors = errors
+        self.ids: set[str] = set()
+        self.refs: list[tuple[str, str, int]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag_l = tag.lower()
+        lineno = self.getpos()[0]
+        for attr_name, attr_val in attrs:
+            lower = attr_name.lower()
+            if lower == "style":
+                self._errors.append(
+                    f"{self._html_name}:{lineno}: inline style= attribute on <{tag_l}> violates style-src 'self'"
+                )
+            elif lower.startswith("on") and len(lower) > 2:
+                self._errors.append(
+                    f"{self._html_name}:{lineno}: inline event handler '{lower}' on <{tag_l}> violates strict CSP"
+                )
+            elif lower == "id" and attr_val and attr_val.strip():
+                self.ids.add(attr_val.strip())
+            if lower in ("href", "src") and attr_val is not None:
+                val = attr_val.strip()
+                if val:
+                    self.refs.append((tag_l, val, lineno))
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+
+
+def _resolve_internal_target(root: Path, current_rel: str, raw_path: str) -> Path | None:
+    decoded = unquote(raw_path)
+    root_resolved = root.resolve()
+    if raw_path.startswith("/"):
+        rel = decoded.lstrip("/")
+        if not rel:
+            cand = root / "index.html"
+        else:
+            cand = root / rel
+    else:
+        cand = (root / current_rel).parent / decoded
+    try:
+        cand_resolved = cand.resolve()
+        if not cand_resolved.is_relative_to(root_resolved):
+            return None
+    except (OSError, ValueError):
+        return None
+    if cand_resolved.is_file():
+        return cand_resolved
+    if cand_resolved.is_dir():
+        idx = cand_resolved / "index.html"
+        if idx.is_file() and idx.resolve().is_relative_to(root_resolved):
+            return idx.resolve()
+    if not raw_path.endswith("/") and "." not in Path(decoded).name:
+        html = cand_resolved.with_suffix(".html")
+        if html.is_file() and html.resolve().is_relative_to(root_resolved):
+            return html.resolve()
+    return None
+
+
+def _extract_deploy_cp_targets(deploy_txt: str) -> set[str]:
+    """Parse actual `cp` source arguments (ignoring YAML comments) from deploy.yml."""
+    staged: set[str] = set()
+    # Join backslash-continued lines within shell blocks.
+    logical_lines: list[str] = []
+    buf = ""
+    for raw_line in deploy_txt.splitlines():
+        stripped = raw_line.strip()
+        if stripped.startswith("#"):
+            continue
+        if stripped.endswith("\\"):
+            buf += stripped[:-1] + " "
+        else:
+            buf += stripped
+            if buf.strip():
+                logical_lines.append(buf.strip())
+            buf = ""
+    if buf.strip():
+        logical_lines.append(buf.strip())
+
+    for line in logical_lines:
+        if not re.match(r"^cp\s+", line):
+            continue
+        try:
+            tokens = shlex.split(line, comments=True)
+        except ValueError:
+            continue
+        if not tokens or tokens[0] != "cp":
+            continue
+        args = [t for t in tokens[1:] if not t.startswith("-")]
+        if len(args) < 2:
+            continue
+        sources = args[:-1]
+        for src in sources:
+            staged.add(src.rstrip("/"))
+    return staged
+
+
 def validate_deploy_allowlist(root: Path, errors: list[str]) -> None:
     deploy_path = root / ".github/workflows/deploy.yml"
     if not deploy_path.is_file():
         errors.append("Missing .github/workflows/deploy.yml")
         return
     deploy_txt = deploy_path.read_text(encoding="utf-8")
+    staged = _extract_deploy_cp_targets(deploy_txt)
     asset_dirs: set[str] = set()
     for rel in REQUIRED_FILES:
         if rel == "LICENSE":
@@ -222,10 +327,10 @@ def validate_deploy_allowlist(root: Path, errors: list[str]) -> None:
             if len(parts) >= 2:
                 asset_dirs.add(f"assets/{parts[1]}")
             continue
-        if rel not in deploy_txt:
+        if rel not in staged:
             errors.append(f"deploy.yml: required static file missing from staging allowlist: {rel}")
     for asset_dir in sorted(asset_dirs):
-        if asset_dir not in deploy_txt:
+        if asset_dir not in staged:
             errors.append(f"deploy.yml: required asset directory missing from staging allowlist: {asset_dir}")
 
 
@@ -277,24 +382,58 @@ def verify_site(root: Path = ROOT, *, now: datetime | None = None) -> list[str]:
 
     validate_deploy_allowlist(root, errors)
 
+    html_auditors: dict[str, _HtmlAttributeAndLinkAuditor] = {}
+    html_ids_by_path: dict[Path, set[str]] = {}
     for html_file in sorted(root.glob("*.html")):
         raw = html_file.read_bytes()
         if raw.startswith(b"\xef\xbb\xbf"):
             errors.append(f"{html_file.name}: UTF-8 BOM is prohibited")
         txt = raw.decode("utf-8")
         validate_scripts(html_file.name, txt, errors)
+        auditor = _HtmlAttributeAndLinkAuditor(html_file.name, errors)
+        auditor.feed(txt)
+        auditor.close()
+        html_auditors[html_file.name] = auditor
+        html_ids_by_path[html_file.resolve()] = auditor.ids
         if html_file.name == "404.html" and "noindex" not in txt:
             errors.append("404.html: missing <meta name='robots' content='noindex'>")
-        if re.search(r"\sstyle\s*=", txt, re.IGNORECASE):
-            errors.append(f"{html_file.name}: inline style= attribute violates style-src 'self'")
         if re.search(r"https?://fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net|unpkg\.com", txt, re.IGNORECASE):
             errors.append(f"{html_file.name}: external CDN/font reference forbidden")
-        for ref in re.findall(r'(?:src|href)="(/assets/[^"#?]+)"', txt):
-            if not (root / ref.lstrip("/")).is_file():
-                errors.append(f"{html_file.name}: referenced asset missing: {ref}")
-        for ref in re.findall(r'href="(/\.well-known/[^"#?]+|/llms(?:-full)?\.txt)"', txt):
-            if not (root / ref.lstrip("/")).is_file():
-                errors.append(f"{html_file.name}: referenced discovery file missing: {ref}")
+
+    for html_name, auditor in html_auditors.items():
+        for tag, ref, lineno in auditor.refs:
+            parts = urlsplit(ref)
+            scheme = parts.scheme.lower()
+            if scheme in ("javascript", "data", "vbscript"):
+                errors.append(f"{html_name}:{lineno}: prohibited {scheme}: URI on <{tag}>: {ref!r}")
+                continue
+            if scheme in ("mailto", "tel"):
+                continue
+            if parts.netloc:
+                if parts.netloc.lower() != "titanhold.ca":
+                    if tag in ("script", "img") or (tag == "link" and ref.lower().endswith(".css")):
+                        errors.append(f"{html_name}:{lineno}: external resource prohibited on <{tag}>: {ref!r}")
+                    continue
+                if scheme != "https":
+                    errors.append(f"{html_name}:{lineno}: insecure self link on <{tag}>: {ref!r}")
+            path_part = parts.path
+            if not path_part:
+                target_path = (root / html_name).resolve()
+            else:
+                target_path = _resolve_internal_target(root, html_name, path_part)
+                if target_path is None:
+                    if path_part.startswith("/assets/"):
+                        errors.append(f"{html_name}: referenced asset missing: {path_part}")
+                    elif path_part.startswith("/.well-known/") or path_part in ("/llms.txt", "/llms-full.txt"):
+                        errors.append(f"{html_name}: referenced discovery file missing: {path_part}")
+                    else:
+                        errors.append(f"{html_name}:{lineno}: broken or unsafe internal {tag} target: {ref!r}")
+                    continue
+            if parts.fragment and target_path in html_ids_by_path:
+                if parts.fragment not in html_ids_by_path[target_path]:
+                    errors.append(
+                        f"{html_name}:{lineno}: broken anchor #{parts.fragment} in {target_path.name}"
+                    )
 
     css_path = root / "assets/css/style.css"
     if css_path.is_file():

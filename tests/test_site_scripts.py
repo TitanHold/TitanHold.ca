@@ -117,13 +117,35 @@ class VerifySiteTests(unittest.TestCase):
             root = Path(tmp)
             _copy_site_tree(root)
             deploy_path = root / ".github/workflows/deploy.yml"
-            txt = deploy_path.read_text(encoding="utf-8").replace(".well-known/agent-intake.json", "")
+            txt = deploy_path.read_text(encoding="utf-8").replace(
+                ".well-known/agent-intake.json", "# .well-known/agent-intake.json"
+            )
             deploy_path.write_text(txt, encoding="utf-8")
             errors = verify_site_mod.verify_site(root)
             self.assertTrue(
                 any("missing from staging allowlist: .well-known/agent-intake.json" in e for e in errors),
                 errors,
             )
+
+    def test_detects_inline_event_javascript_uri_and_broken_anchor(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _copy_site_tree(root)
+            idx = root / "index.html"
+            html = idx.read_text(encoding="utf-8")
+            html = html.replace(
+                "</body>",
+                '<a href="javascript:alert(1)" onclick="alert(1)">x</a>'
+                '<a href="/index.html#no-such-anchor">y</a>'
+                '<a href="/../README.md">z</a></body>',
+            )
+            idx.write_text(html, encoding="utf-8")
+            errors = verify_site_mod.verify_site(root)
+            joined = "\n".join(errors)
+            self.assertIn("inline event handler 'onclick'", joined)
+            self.assertIn("prohibited javascript: URI", joined)
+            self.assertIn("broken anchor #no-such-anchor", joined)
+            self.assertIn("broken or unsafe internal a target", joined)
 
     def test_detects_executable_script_and_missing_discovery_link(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -252,11 +274,30 @@ class SubmitIndexNowTests(unittest.TestCase):
             hdrs=None,
             fp=io.BytesIO(b"rate limited"),
         )
-        with mock.patch.object(indexnow_mod.urllib.request, "urlopen", side_effect=err):
+        fake_opener = mock.Mock()
+        fake_opener.open.side_effect = err
+        with mock.patch.object(indexnow_mod, "_build_opener", return_value=fake_opener):
             status, body = indexnow_mod.submit("https://api.indexnow.org/indexnow", {"host": "titanhold.ca"}, 5.0)
         self.assertEqual(status, 429)
         self.assertEqual(body, "rate limited")
         self.assertTrue(closed["flag"])
+
+    def test_endpoint_validation_and_no_redirect(self) -> None:
+        self.assertEqual(
+            indexnow_mod.validate_endpoint("https://api.indexnow.org/indexnow"),
+            "https://api.indexnow.org/indexnow",
+        )
+        for bad in (
+            "http://api.indexnow.org/indexnow",
+            "file:///etc/passwd",
+            "https://evil.example/indexnow",
+            "https://user:pass@api.indexnow.org/indexnow",
+            "https://api.indexnow.org:8443/indexnow",
+        ):
+            with self.assertRaises(ValueError, msg=bad):
+                indexnow_mod.validate_endpoint(bad)
+        handler = indexnow_mod._NoRedirectHandler()
+        self.assertIsNone(handler.redirect_request(None, None, 307, "Temp", {}, "https://evil.example/"))
 
     def test_submit_with_retries_backoff_and_non_retryable(self) -> None:
         sleeps: list[float] = []
