@@ -9,7 +9,7 @@
 - **Founder / Maintainer:** Andrew D. Paolucci ([andrew.paolucci.ca](https://andrew.paolucci.ca/))
 - **Canonical Website:** https://titanhold.ca/
 - **GitHub Organization:** https://github.com/TitanHold (30 public repositories)
-- **Git Provenance Standard:** 29 of 30 public `TitanHold` repositories use Git's **SHA-256 object format** (`hash_algorithm: sha256`, 64-character object IDs; requires Git 2.41+; `cohere-tools` remains on SHA-1).
+- **Git Provenance Standard:** All 30 public `TitanHold` repositories use Git's **SHA-256 object format** (`hash_algorithm: sha256`, 64-character object IDs; requires Git 2.41+).
 - **Licensing Standard:** `Apache-2.0` for core Rust systems, OS, cryptography, live security/intake services, and open-weight model pipelines; `MIT` for admin toolkits, Antigravity plugins, edge scripts, synthetic corpora, Python companion tools, and static websites.
 - **Website Architecture:** `titanhold.ca`, `guap.ca`, `offutt.ca`, `titaniumos.org`, and `eyeeh.ca` are pure-static Cloudflare Pages deployments with zero Cloudflare Workers/Functions on public reads, strict Content Security Policy headers (`default-src 'none'` on doc/org sites), self-hosted fonts, and cookieless Cloudflare Web Analytics (no cookies or ad trackers).
 

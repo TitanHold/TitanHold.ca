@@ -2,7 +2,7 @@
 
 > **Status: Alpha — Active Development, Not Ready for Public Use.** All TitanHold projects are under active development and verification; interfaces, CLI flags, and formats may change without notice. Public Beta builds are planned for **Q1 2027**.
 
-Open-source systems security organization based in Canada: pure-Rust offline administration and digital forensics suites, a hardened de-Googled ChromiumOS fork, post-quantum OTA release infrastructure, Canadian service monitoring, Cloudflare Free-plan edge hardening, parser-testing corpora, and infrastructure toolkits. 29 of 30 public Git repositories use SHA-256 object IDs (Git 2.41+; cohere-tools remains on SHA-1).
+Open-source systems security organization based in Canada: pure-Rust offline administration and digital forensics suites, a hardened de-Googled ChromiumOS fork, post-quantum OTA release infrastructure, Canadian service monitoring, Cloudflare Free-plan edge hardening, parser-testing corpora, and infrastructure toolkits. All 30 public Git repositories use SHA-256 object IDs (Git 2.41+).
 
 ## Projects & Web Properties
 
