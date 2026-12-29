@@ -218,6 +218,54 @@
               "license": "https://www.apache.org/licenses/LICENSE-2.0",
               "programmingLanguage": "Python"
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh-Android",
+              "url": "https://github.com/TitanHold/EyeEh-Android",
+              "codeRepository": "https://github.com/TitanHold/EyeEh-Android",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": "Kotlin"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh-deep",
+              "url": "https://deep.eyeeh.ca/",
+              "codeRepository": "https://github.com/TitanHold/EyeEh-deep",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": ["HTML", "CSS", "JavaScript", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "EyeEh-GovData",
+              "url": "https://govdata.eyeeh.ca/",
+              "codeRepository": "https://github.com/TitanHold/EyeEh-GovData",
+              "license": "https://www.apache.org/licenses/LICENSE-2.0",
+              "programmingLanguage": ["HTML", "CSS", "JavaScript", "Python"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "cohere-tools",
+              "url": "https://github.com/TitanHold/cohere-tools",
+              "codeRepository": "https://github.com/TitanHold/cohere-tools",
+              "license": "https://opensource.org/licenses/MIT",
+              "programmingLanguage": "Python"
+            }
           }
         ]
       }
@@ -305,7 +353,7 @@
       <div class="section-head">
         <p class="eyebrow">Projects &middot; Alpha Pre-Release</p>
         <h2>From the endpoint to the update server.</h2>
-        <p>Open-source tools across 30 public SHA-256 repositories: administer and investigate endpoints, run a hardened OS, sign updates, defend the edge, test parsers, monitor Canadian services, and manage infrastructure. All projects are in active Alpha development; EyeEh is live at <a href="https://eyeeh.ca/">eyeeh.ca</a> and Agent Intake is live at <a href="https://intake.titanhold.ca/health">intake.titanhold.ca</a>.</p>
+        <p>Open-source tools across 33 public SHA-256 repositories: administer and investigate endpoints, run a hardened OS, sign updates, defend the edge, test parsers, monitor Canadian services, and manage infrastructure. All projects are in active Alpha development; EyeEh is live at <a href="https://eyeeh.ca/">eyeeh.ca</a> and Agent Intake is live at <a href="https://intake.titanhold.ca/health">intake.titanhold.ca</a>.</p>
       </div>
 
       <div class="grid">
@@ -390,8 +438,15 @@
             Served from pure-static Cloudflare Pages (<code>eyeeh.ca</code>) and an R2 data plane (<code>data.eyeeh.ca</code>, 44 allowlisted paths)
             with zero Worker invocations on public reads.
           </p>
+          <ul class="chips" aria-label="EyeEh companion repositories">
+            <li><a href="https://github.com/TitanHold/EyeEh-Android">EyeEh-Android</a></li>
+            <li><a href="https://github.com/TitanHold/EyeEh-deep">EyeEh-deep</a></li>
+            <li><a href="https://github.com/TitanHold/EyeEh-GovData">EyeEh-GovData</a></li>
+          </ul>
           <p class="links">
             <a href="https://eyeeh.ca/">eyeeh.ca</a>
+            <a href="https://deep.eyeeh.ca/">deep.eyeeh.ca</a>
+            <a href="https://govdata.eyeeh.ca/">govdata.eyeeh.ca</a>
             <a href="https://eyeeh.ca/sectors/">Sectors</a>
             <a href="https://eyeeh.ca/network/">Canadian Network</a>
             <a href="https://eyeeh.ca/knowledge/">Playbooks</a>
@@ -476,17 +531,20 @@
             Reusable, zero-secret automation suites with offline mock tests, curated vendor knowledge bases, and
             installable Antigravity plugin manifests for Synology NAS (DSM 7.x WebAPI &amp; 2-tool MCP server),
             Ubiquiti UniFi (Site Manager, Cloud Connector, local Integration APIs &amp; SSH diagnostics),
-            and Level.io RMM (PowerShell 5.1/7+ scripts, REST API v2 module &amp; blueprints).
+            Level.io RMM (PowerShell 5.1/7+ scripts, REST API v2 module &amp; blueprints),
+            and trial-safe Cohere v2 MCP/hybrid-search tooling.
           </p>
           <ul class="chips" aria-label="TitanHold infrastructure toolkits">
             <li><a href="https://github.com/TitanHold/titanhold-synology">titanhold-synology</a></li>
             <li><a href="https://github.com/TitanHold/titanhold-unifi">titanhold-unifi</a></li>
             <li><a href="https://github.com/TitanHold/titanhold-level">titanhold-level</a></li>
+            <li><a href="https://github.com/TitanHold/cohere-tools">cohere-tools</a></li>
           </ul>
           <p class="links">
             <a href="https://github.com/TitanHold/titanhold-synology">Synology DSM</a>
             <a href="https://github.com/TitanHold/titanhold-unifi">Ubiquiti UniFi</a>
             <a href="https://github.com/TitanHold/titanhold-level">Level.io RMM</a>
+            <a href="https://github.com/TitanHold/cohere-tools">Cohere Tools</a>
           </p>
         </article>
       </div>
@@ -510,7 +568,7 @@
           </div>
         </div>
         <ul class="checklist">
-          <li><strong>SHA-256 Git everywhere.</strong> All 30 public repositories use 64-character SHA-256 object IDs (Git 2.41+).</li>
+          <li><strong>SHA-256 Git everywhere.</strong> All 33 public repositories use 64-character SHA-256 object IDs (Git 2.41+).</li>
           <li><strong>Static, privacy-first sites.</strong> titanhold.ca, guap.ca, offutt.ca, titaniumos.org, and eyeeh.ca are pure-static Cloudflare Pages sites under strict CSP headers with self-hosted fonts and zero cookies or ad trackers; aggregate pageviews use cookieless Cloudflare Web Analytics.</li>
           <li><strong>72-hour acknowledgement.</strong> We aim to confirm every report within three days, and fixes ship with release verification and SHA-256 provenance.</li>
         </ul>
