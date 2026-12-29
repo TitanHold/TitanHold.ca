@@ -9,6 +9,8 @@ Pure-static, strict-CSP organization site for **[titanhold.ca](https://titanhold
 
 ```powershell
 python scripts/verify-site.py
+python -m unittest discover -s tests -v
+python scripts/submit_indexnow.py --host titanhold.ca --key-file eb9c141c4fb08f0866d8de3e89cede52.txt --sitemap sitemap.xml --dry-run
 python -m http.server 8080
 ```
 
@@ -31,3 +33,7 @@ Required `production` environment secrets:
 
 Palette: background `#0a0e15`, titanium `#e3e9f2` → `#9aa8bc`, accent `#6cb6ff` / `#3d8bfd`.
 Tagline: **Security tooling you can read, run offline, and verify.**
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
