@@ -8,10 +8,10 @@
 - **Location:** Canada
 - **Founder / Maintainer:** Andrew D. Paolucci ([andrew.paolucci.ca](https://andrew.paolucci.ca/))
 - **Canonical Website:** https://titanhold.ca/
-- **GitHub Organization:** https://github.com/TitanHold (35 public repositories)
-- **Git Provenance Standard:** All 35 public `TitanHold` repositories use Git's **SHA-256 object format** (`hash_algorithm: sha256`, 64-character object IDs; requires Git 2.41+).
+- **GitHub Organization:** https://github.com/TitanHold (28 public repositories)
+- **Git Provenance Standard:** All 28 public `TitanHold` repositories use Git's **SHA-256 object format** (`hash_algorithm: sha256`, 64-character object IDs; requires Git 2.41+).
 - **Licensing Standard:** `Apache-2.0` for core Rust systems, OS, cryptography, live security/intake services, and open-weight model pipelines; `MIT` for admin toolkits, Antigravity plugins, edge scripts, synthetic corpora, Python companion tools, and static websites.
-- **Website Architecture:** `titanhold.ca`, `guap.ca`, `offutt.ca`, `titaniumos.org`, `eyeeh.ca`, and `pywind.titanhold.ca` are pure-static Cloudflare Pages deployments with zero Cloudflare Workers/Functions on public reads, strict Content Security Policy headers (`default-src 'none'` on doc/org sites), self-hosted or system fonts, and cookieless Cloudflare Web Analytics (no cookies or ad trackers).
+- **Website Architecture:** `titanhold.ca`, `guap.ca`, `offutt.ca`, `titaniumos.org`, and `pywind.titanhold.ca` are pure-static Cloudflare Pages deployments with zero Cloudflare Workers/Functions on public reads, strict Content Security Policy headers (`default-src 'none'` on doc/org sites), self-hosted or system fonts, and cookieless Cloudflare Web Analytics (no cookies or ad trackers).
 
 ## Core Principles
 
@@ -52,12 +52,6 @@
 - **Note:** `offutt.ca` currently serves static documentation only; live public Omaha v3 endpoints open at public release.
 - **Full Offutt AEO Spec:** https://offutt.ca/llms-full.txt
 
-### 4. EyeEh (`https://eyeeh.ca/`)
-- **Repository:** https://github.com/TitanHold/EyeEh (`Apache-2.0`) · **Wiki:** https://github.com/TitanHold/EyeEh/wiki · **Manifest:** https://eyeeh.ca/llms.txt
-- Public, zero-sign-in status platform monitoring 33 essential web services for Canadian business operations (`32` direct platform/API/OIDC probes plus `1` RIPEstat BGP route-announcement probe for Rogers `AS812`), `10` Canadian industry sector editions (`/sectors/`), `40` Canadian ISP & infrastructure ASNs across all `13` provinces and territories (`/network/`), `7` regulated-industry playbooks (`/knowledge/`), `23` official vendor advisory feeds, and a dedicated `/breaches/` tracker aggregating `14` structured leak, ransomware, breach, and cyber advisory feeds.
-- **Data Plane:** Pure-static Cloudflare Pages (`eyeeh.ca`) and R2 custom domain (`data.eyeeh.ca`, `44` allowlisted paths: `11` static artifacts including `/v1/status.json`, `/v1/breaches.json`, `/v1/network-ca.json`, `/feed.xml`, `/rss.xml`, `/breaches.xml`, `/network.xml`, plus `33` SVG badges) with zero Worker invocations on public reads.
-- **Companion Repositories (`Apache-2.0`):** `EyeEh-Android` (https://github.com/TitanHold/EyeEh-Android — Android companion app `ca.eyeeh.app`), `EyeEh-deep` (https://github.com/TitanHold/EyeEh-deep — https://deep.eyeeh.ca/), and `EyeEh-GovData` (https://github.com/TitanHold/EyeEh-GovData — https://govdata.eyeeh.ca/).
-
 ### 5. Cloudflare Edge Hardening (`https://github.com/TitanHold/cloudflare-edge-hardening`)
 - Zero-dependency Python toolkit (`MIT`) configuring Cloudflare Free-plan TLS, strict headers, Bot Management, rate limits, split `strict` / `open_source` WAF rule stacks, and an ASN-deduplicated `<10,000`-entry IP threat list.
 
@@ -71,9 +65,6 @@
 - Hardened multi-hypervisor Google Antigravity development appliance (`Apache-2.0`, Rust `titanhold-devd` daemon + Ubuntu 24.04 LTS templates for Hyper-V Gen 2, KVM/libvirt, and macOS `vz`) managed over outbound-only Cloudflare Zero Trust tunnels.
 
 ### 9. Infrastructure Toolkits & Antigravity Plugins (`MIT`)
-- **`titanhold-synology`** (`https://github.com/TitanHold/titanhold-synology`): Zero-dependency Synology NAS (DSM 7.x) Python WebAPI toolkit, 2-tool MCP server (`syno_search`, `syno_execute`), BusyBox `ash` Task Scheduler scripts, blueprints, and offline TLS mock server.
-- **`titanhold-unifi`** (`https://github.com/TitanHold/titanhold-unifi`): Ubiquiti UniFi Site Manager API, Cloud Connector proxy, local Integration APIs (Network, Protect, Access, InnerSpace, Talk, Connect, Mobility), legacy SSH/CLI diagnostics, knowledge base, and container smoke labs.
-- **`titanhold-level`** (`https://github.com/TitanHold/titanhold-level`): Level.io RMM PowerShell 5.1/7+ endpoint scripts, `LevelRmm` REST API v2 module, declarative blueprints, offline mock API server, and knowledge base.
 - **`cohere-tools`** (`https://github.com/TitanHold/cohere-tools`): Trial-safe Cohere v2 MCP server and Antigravity plugin with local BM25 corpus indexing, Rerank, SHA-256 cached Embed v4 hybrid search, grounded Command A chat, and monthly call guards.
 
 ### 10. PyWind (`https://pywind.titanhold.ca/`)

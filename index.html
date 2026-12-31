@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TitanHold — Open-Source Systems Security &amp; Rust Tooling</title>
-  <meta name="description" content="TitanHold builds open-source systems security software: pure-Rust administration and forensics suites, hardened ChromiumOS, signed OTA tooling, Canadian status monitoring, and infrastructure toolkits.">
+  <meta name="description" content="TitanHold builds open-source systems security software: pure-Rust administration and forensics suites, hardened ChromiumOS, signed OTA tooling, and infrastructure toolkits.">
   <link rel="canonical" href="https://titanhold.ca/">
   <meta name="theme-color" content="#0a0e15">
   <meta name="color-scheme" content="dark">
@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 
   <script type="application/ld+json">
-  {
+    {
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -39,7 +39,7 @@
         "name": "TitanHold",
         "url": "https://titanhold.ca/",
         "logo": "https://titanhold.ca/assets/img/apple-touch-icon.png",
-        "description": "Canadian open-source systems security organization building pure-Rust administration and forensics suites, hardened ChromiumOS, post-quantum signed OTA infrastructure, Canadian service monitoring, and infrastructure toolkits.",
+        "description": "Canadian open-source systems security organization building pure-Rust administration and forensics suites, hardened ChromiumOS, post-quantum signed OTA infrastructure, and infrastructure toolkits.",
         "email": "security@titanhold.ca",
         "founder": {
           "@type": "Person",
@@ -59,7 +59,6 @@
           "https://guap.ca/",
           "https://titaniumos.org/",
           "https://offutt.ca/",
-          "https://eyeeh.ca/",
           "https://intake.titanhold.ca/",
           "https://pywind.titanhold.ca/"
         ]
@@ -69,7 +68,9 @@
         "@id": "https://titanhold.ca/#website",
         "url": "https://titanhold.ca/",
         "name": "TitanHold",
-        "publisher": { "@id": "https://titanhold.ca/#org" }
+        "publisher": {
+          "@id": "https://titanhold.ca/#org"
+        }
       },
       {
         "@type": "ItemList",
@@ -81,11 +82,14 @@
             "position": 1,
             "item": {
               "@type": "SoftwareSourceCode",
-              "name": "GUAP — Generalized Utility & Administration Platform",
+              "name": "GUAP \u2014 Generalized Utility & Administration Platform",
               "url": "https://guap.ca/",
               "codeRepository": "https://github.com/TitanHold/guap",
               "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": ["Rust", "Python"]
+              "programmingLanguage": [
+                "Rust",
+                "Python"
+              ]
             }
           },
           {
@@ -97,7 +101,12 @@
               "url": "https://titaniumos.org/",
               "codeRepository": "https://github.com/TitanHold/TitaniumOS",
               "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": ["C++", "Rust", "Shell", "Python"]
+              "programmingLanguage": [
+                "C++",
+                "Rust",
+                "Shell",
+                "Python"
+              ]
             }
           },
           {
@@ -117,18 +126,6 @@
             "position": 4,
             "item": {
               "@type": "SoftwareSourceCode",
-              "name": "EyeEh",
-              "url": "https://eyeeh.ca/",
-              "codeRepository": "https://github.com/TitanHold/EyeEh",
-              "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": ["TypeScript", "JavaScript", "Python"]
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "SoftwareSourceCode",
               "name": "cloudflare-edge-hardening",
               "url": "https://github.com/TitanHold/cloudflare-edge-hardening",
               "codeRepository": "https://github.com/TitanHold/cloudflare-edge-hardening",
@@ -138,7 +135,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 5,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "file-corpus",
@@ -150,7 +147,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 6,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "agent-intake",
@@ -162,7 +159,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 8,
+            "position": 7,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "titanhold-dev",
@@ -174,43 +171,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 9,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "titanhold-synology",
-              "url": "https://github.com/TitanHold/titanhold-synology",
-              "codeRepository": "https://github.com/TitanHold/titanhold-synology",
-              "license": "https://opensource.org/licenses/MIT",
-              "programmingLanguage": "Python"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 10,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "titanhold-unifi",
-              "url": "https://github.com/TitanHold/titanhold-unifi",
-              "codeRepository": "https://github.com/TitanHold/titanhold-unifi",
-              "license": "https://opensource.org/licenses/MIT",
-              "programmingLanguage": "Python"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 11,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "titanhold-level",
-              "url": "https://github.com/TitanHold/titanhold-level",
-              "codeRepository": "https://github.com/TitanHold/titanhold-level",
-              "license": "https://opensource.org/licenses/MIT",
-              "programmingLanguage": ["PowerShell", "Python"]
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 12,
+            "position": 8,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "guap-code",
@@ -222,43 +183,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 13,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "EyeEh-Android",
-              "url": "https://github.com/TitanHold/EyeEh-Android",
-              "codeRepository": "https://github.com/TitanHold/EyeEh-Android",
-              "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": "Kotlin"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 14,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "EyeEh-deep",
-              "url": "https://deep.eyeeh.ca/",
-              "codeRepository": "https://github.com/TitanHold/EyeEh-deep",
-              "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": ["HTML", "CSS", "JavaScript", "Python"]
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 15,
-            "item": {
-              "@type": "SoftwareSourceCode",
-              "name": "EyeEh-GovData",
-              "url": "https://govdata.eyeeh.ca/",
-              "codeRepository": "https://github.com/TitanHold/EyeEh-GovData",
-              "license": "https://www.apache.org/licenses/LICENSE-2.0",
-              "programmingLanguage": ["HTML", "CSS", "JavaScript", "Python"]
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 16,
+            "position": 9,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "cohere-tools",
@@ -270,7 +195,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 17,
+            "position": 10,
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "PyWind",
@@ -366,7 +291,7 @@
       <div class="section-head">
         <p class="eyebrow">Projects &middot; Alpha Pre-Release</p>
         <h2>From the endpoint to the update server.</h2>
-        <p>Open-source tools across 35 public SHA-256 repositories: administer and investigate endpoints, run a hardened OS, sign updates, defend the edge, test parsers, monitor Canadian services, compile utility CSS in pure Python, and manage infrastructure. All projects are in active Alpha development; EyeEh is live at <a href="https://eyeeh.ca/">eyeeh.ca</a>, Agent Intake is live at <a href="https://intake.titanhold.ca/health">intake.titanhold.ca</a>, and PyWind is live at <a href="https://pywind.titanhold.ca/">pywind.titanhold.ca</a>.</p>
+        <p>Open-source tools across 28 public SHA-256 repositories: administer and investigate endpoints, run a hardened OS, sign updates, defend the edge, test parsers, compile utility CSS in pure Python, and manage infrastructure. All projects are in active Alpha development; Agent Intake is live at <a href="https://intake.titanhold.ca/health">intake.titanhold.ca</a>, and PyWind is live at <a href="https://pywind.titanhold.ca/">pywind.titanhold.ca</a>.</p>
       </div>
 
       <div class="grid">
@@ -437,38 +362,6 @@
           </p>
         </article>
 
-        <article class="card card-feature">
-          <div class="card-top">
-            <h3>EyeEh</h3>
-            <span class="badge badge-warn">Alpha &middot; Live &middot; Apache-2.0</span>
-          </div>
-          <p class="tagline">Canadian business service status, ISP telemetry, and breach tracking, at zero cost.</p>
-          <p>
-            A public, zero-sign-in status platform monitoring 33 essential web services for Canadian business operations
-            (32 direct platform/API/OIDC probes plus Rogers AS812 BGP route telemetry), 10 Canadian industry sector editions,
-            40 Canadian ISP &amp; infrastructure ASNs across all 13 provinces and territories, 7 regulated-industry playbooks,
-            23 official vendor advisory feeds, and 14 structured leak, ransomware, breach, and cyber advisory feeds.
-            Served from pure-static Cloudflare Pages (<code>eyeeh.ca</code>) and an R2 data plane (<code>data.eyeeh.ca</code>, 44 allowlisted paths)
-            with zero Worker invocations on public reads.
-          </p>
-          <ul class="chips" aria-label="EyeEh companion repositories">
-            <li><a href="https://github.com/TitanHold/EyeEh-Android">EyeEh-Android</a></li>
-            <li><a href="https://github.com/TitanHold/EyeEh-deep">EyeEh-deep</a></li>
-            <li><a href="https://github.com/TitanHold/EyeEh-GovData">EyeEh-GovData</a></li>
-          </ul>
-          <p class="links">
-            <a href="https://eyeeh.ca/">eyeeh.ca</a>
-            <a href="https://deep.eyeeh.ca/">deep.eyeeh.ca</a>
-            <a href="https://govdata.eyeeh.ca/">govdata.eyeeh.ca</a>
-            <a href="https://eyeeh.ca/sectors/">Sectors</a>
-            <a href="https://eyeeh.ca/network/">Canadian Network</a>
-            <a href="https://eyeeh.ca/knowledge/">Playbooks</a>
-            <a href="https://eyeeh.ca/breaches/">Breaches</a>
-            <a href="https://data.eyeeh.ca/feed.xml">Atom Feed</a>
-            <a href="https://github.com/TitanHold/EyeEh">Source</a>
-            <a href="https://github.com/TitanHold/EyeEh/wiki">Wiki</a>
-          </p>
-        </article>
 
         <article class="card">
           <div class="card-top">
@@ -553,30 +446,19 @@
           </p>
         </article>
 
-        <article class="card card-feature">
+        <article class="card">
           <div class="card-top">
-            <h3>Infrastructure Toolkits</h3>
+            <h3>Cohere Tools</h3>
             <span class="badge badge-warn">Alpha &middot; MIT</span>
           </div>
-          <p class="tagline">Standalone sysadmin toolkits, declarative blueprints, and Antigravity plugins.</p>
+          <p class="tagline">Trial-safe Cohere v2 MCP server and hybrid-search plugin.</p>
           <p>
-            Reusable, zero-secret automation suites with offline mock tests, curated vendor knowledge bases, and
-            installable Antigravity plugin manifests for Synology NAS (DSM 7.x WebAPI &amp; 2-tool MCP server),
-            Ubiquiti UniFi (Site Manager, Cloud Connector, local Integration APIs &amp; SSH diagnostics),
-            Level.io RMM (PowerShell 5.1/7+ scripts, REST API v2 module &amp; blueprints),
-            and trial-safe Cohere v2 MCP/hybrid-search tooling.
+            Local BM25 corpus indexing, Rerank, SHA-256 cached Embed v4 hybrid search, grounded Command A chat,
+            and strict monthly call guards packaged as a standalone Antigravity plugin.
           </p>
-          <ul class="chips" aria-label="TitanHold infrastructure toolkits">
-            <li><a href="https://github.com/TitanHold/titanhold-synology">titanhold-synology</a></li>
-            <li><a href="https://github.com/TitanHold/titanhold-unifi">titanhold-unifi</a></li>
-            <li><a href="https://github.com/TitanHold/titanhold-level">titanhold-level</a></li>
-            <li><a href="https://github.com/TitanHold/cohere-tools">cohere-tools</a></li>
-          </ul>
           <p class="links">
-            <a href="https://github.com/TitanHold/titanhold-synology">Synology DSM</a>
-            <a href="https://github.com/TitanHold/titanhold-unifi">Ubiquiti UniFi</a>
-            <a href="https://github.com/TitanHold/titanhold-level">Level.io RMM</a>
-            <a href="https://github.com/TitanHold/cohere-tools">Cohere Tools</a>
+            <a href="https://github.com/TitanHold/cohere-tools">cohere-tools</a>
+            <a href="https://github.com/TitanHold/cohere-tools/wiki">Wiki</a>
           </p>
         </article>
       </div>
@@ -600,8 +482,8 @@
           </div>
         </div>
         <ul class="checklist">
-          <li><strong>SHA-256 Git everywhere.</strong> All 35 public repositories use 64-character SHA-256 object IDs (Git 2.41+).</li>
-          <li><strong>Static, privacy-first sites.</strong> titanhold.ca, guap.ca, offutt.ca, titaniumos.org, eyeeh.ca, and pywind.titanhold.ca are pure-static Cloudflare Pages sites under strict CSP headers with self-hosted or system fonts and zero cookies or ad trackers; aggregate pageviews use cookieless Cloudflare Web Analytics.</li>
+          <li><strong>SHA-256 Git everywhere.</strong> All 28 public repositories use 64-character SHA-256 object IDs (Git 2.41+).</li>
+          <li><strong>Static, privacy-first sites.</strong> titanhold.ca, guap.ca, offutt.ca, titaniumos.org, and pywind.titanhold.ca are pure-static Cloudflare Pages sites under strict CSP headers with self-hosted or system fonts and zero cookies or ad trackers; aggregate pageviews use cookieless Cloudflare Web Analytics.</li>
           <li><strong>72-hour acknowledgement.</strong> We aim to confirm every report within three days, and fixes ship with release verification and SHA-256 provenance.</li>
         </ul>
       </div>
@@ -619,7 +501,6 @@
         <a href="https://guap.ca/">GUAP</a>
         <a href="https://titaniumos.org/">TitaniumOS</a>
         <a href="https://offutt.ca/">Offutt</a>
-        <a href="https://eyeeh.ca/">EyeEh</a>
         <a href="https://pywind.titanhold.ca/">PyWind</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/.well-known/security.txt">security.txt</a>
